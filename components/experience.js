@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Flipbook from './flipbook';
 import { InquiryForm, WaitlistForm } from './business-forms';
 
-const HERO = 'https://v3b.fal.media/files/b/0aa63a38/nXn-65x6fx9efjhl3c4qg_8791167e40204b039fa3421fa5a13754.jpg';
+const HERO = 'https://v3b.fal.media/files/b/0aa63d0d/I7h8K4EiWjmnNDPS488dL_85ef9ba157b54075b4496f3f08fa3577.jpg';
 
 const copy = {
   es: {
