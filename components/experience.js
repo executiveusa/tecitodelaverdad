@@ -1,35 +1,44 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Flipbook from './flipbook';
+import LayeredScene from './layered-scene';
+import TruthTag from './truth-tag';
 import { InquiryForm, WaitlistForm } from './business-forms';
+import { useScrollCraft } from './scroll-runtime';
+import { scenes } from '../lib/scenes';
+import './experience.css';
 
-const HERO = 'https://v3b.fal.media/files/b/0aa63d0d/I7h8K4EiWjmnNDPS488dL_85ef9ba157b54075b4496f3f08fa3577.jpg';
+// Chaptered editorial (design/runs/2026-12-09-tecito-home/scroll/02_score/score.md).
+// No fixed bar: a folio in the margin names the chapter. Hard cuts between
+// chapter grounds. Media sits in its own column with a caption.
 
 const copy = {
   es: {
-    nav: ['Ediciones', 'Libro', 'La verdad', 'Para organizaciones'],
-    heroEyebrow: 'Ciudad de México · Casa de ediciones', heroA: 'Encuentra', heroB: 'tu verdad',
-    heroNote: 'Tés de edición limitada. Una temporada. Una historia. Una verdad que no vuelve a repetirse.', discover: 'Descubrir la casa',
-    ritualKicker: 'El ritual', ritualTitle: 'No vendemos un catálogo infinito.', ritualLead: 'Creamos ediciones finitas que aparecen una vez, viven una temporada y después se retiran. El té es la pausa. La etiqueta es el mensaje. La edición es la memoria.',
-    editionKicker: 'Próxima edición', editionName: 'Cosecha', editionSeason: 'Otoño 2026', editionType: 'Edición 01', editionOrigin: 'Curada en CDMX', editionHeading: 'Una temporada. Una sola oportunidad.', editionBody: 'Cosecha será nuestra primera edición de temporada: cálida, especiada y deliberadamente finita. Cada empaque incluirá una serie de verdades bilingües creadas para esta edición. Cuando termina, se retira.',
-    seasons: [['Renacimiento','Primavera'],['Fuego','Verano'],['Cosecha','Otoño'],['Refugio','Invierno']], quoteKicker: 'La verdad de hoy', nextTruth: 'Otra verdad',
-    commissionKicker: 'Ediciones por encargo', commissionTitle: 'No pongas tu logo en una caja. Crea una edición que la gente quiera conservar.',
-    commissions: [['01','Hoteles','Una edición exclusiva para la llegada, el descanso o el ritual de habitación.'],['02','Marcas y equipos','Regalos corporativos con historia, temporada y una identidad propia.'],['03','Fundaciones','Una edición de recaudación con impacto claramente comunicado y trazable.']],
-    commissionNote: 'Las ediciones por encargo combinan una selección de té, narrativa, empaque y sistema de verdades. La formulación personalizada depende de la capacidad confirmada del proveedor; no prometemos lo que no esté verificado.',
-    waitKicker: 'La primera edición', waitTitle: 'Recibe la verdad antes que nadie.', footer: 'Hecho con verdad en la Ciudad de México.'
+    cta: 'Entrar a la lista',
+    lang: 'English',
+    langCode: 'EN',
+    chapters: { portada: 'Portada', pausa: 'La pausa', regla: 'Nada es permanente', verdad: 'La verdad', edicion: 'Edición 01', libro: 'El libro', encargo: 'Por encargo', colofon: 'Colofón' },
+    title: { kicker: 'Casa de ediciones · Ciudad de México', a: 'Encuentra', b: 'tu verdad.', note: 'Tés de edición limitada. Una temporada, una historia y una verdad que no se repite.' },
+    pausa: { h: 'El té es la pausa.', p: ['Una terraza al final de la tarde. Dos tazas. La ciudad todavía hace ruido abajo.', 'Tecito nace en la Ciudad de México para ese momento en que bajas el ruido y escuchas.'] },
+    regla: { h: 'No vendemos un catálogo infinito.', p: 'Creamos ediciones finitas. El té es la pausa. La etiqueta es el mensaje. La edición es la memoria.', cycle: ['Aparece una vez.', 'Vive una temporada.', 'Después se retira.'], housesLabel: 'Cuatro casas de temporada', houses: [['Renacimiento', 'Primavera'], ['Fuego', 'Verano'], ['Cosecha', 'Otoño'], ['Refugio', 'Invierno']] },
+    verdad: { h: 'La etiqueta no adorna la taza.', h2: 'Termina el ritual.', next: 'Otra verdad' },
+    edicion: { label: 'Edición 01', name: 'Cosecha', origin: 'Curada en CDMX', h: 'Una temporada. Una sola oportunidad.', p: 'Cosecha será nuestra primera edición: cálida, especiada y deliberadamente finita. Cada empaque llevará una serie bilingüe de verdades creada solo para ella. Cuando termina, se retira.' },
+    encargo: { h: 'No pongas tu logo en una caja. Crea una edición que la gente quiera conservar.', rows: [['Hoteles', 'Una edición exclusiva para la llegada, el descanso o el ritual de habitación.'], ['Marcas y equipos', 'Regalos con historia, temporada y una identidad propia.'], ['Fundaciones', 'Una edición de recaudación con una contribución definida e impacto trazable.']], note: 'Cada encargo combina selección de té, narrativa, empaque y una serie de verdades. La formulación personalizada depende de la capacidad confirmada del proveedor; no prometemos lo que no esté verificado.' },
+    colofon: { label: 'Colofón', h: 'Recibe la verdad antes que nadie.', p: 'Tecito de La Verdad es una casa de ediciones de té de la Ciudad de México. La primera edición se anuncia primero a quien está en la lista.', small: 'Hecho con verdad en la Ciudad de México. © 2026' }
   },
   en: {
-    nav: ['Editions', 'Book', 'The truth', 'For organizations'],
-    heroEyebrow: 'Mexico City · House of editions', heroA: 'Find', heroB: 'your truth',
-    heroNote: 'Limited-edition teas. One season. One story. One truth that never returns in the same form.', discover: 'Discover the house',
-    ritualKicker: 'The ritual', ritualTitle: 'We do not sell an endless catalog.', ritualLead: 'We create finite editions that appear once, live for one season, and then retire. Tea is the pause. The tag is the message. The edition is the memory.',
-    editionKicker: 'Next edition', editionName: 'Harvest', editionSeason: 'Autumn 2026', editionType: 'Edition 01', editionOrigin: 'Curated in CDMX', editionHeading: 'One season. One chance.', editionBody: 'Harvest will be our first seasonal edition: warm, spiced and deliberately finite. Every package will include a bilingual series of truths created only for this edition. When it ends, it retires.',
-    seasons: [['Rebirth','Spring'],['Fire','Summer'],['Harvest','Autumn'],['Refuge','Winter']], quoteKicker: 'Today’s truth', nextTruth: 'Another truth',
-    commissionKicker: 'Commissioned editions', commissionTitle: 'Do not put your logo on a box. Create an edition people want to keep.',
-    commissions: [['01','Hotels','An exclusive edition for arrival, rest, or the in-room ritual.'],['02','Brands & teams','Corporate gifts with a story, a season, and an identity of their own.'],['03','Nonprofits','A fundraising edition with clearly communicated, traceable impact.']],
-    commissionNote: 'Commissioned editions combine tea curation, narrative, packaging and a truth system. Custom formulation depends on confirmed supplier capability; we do not promise what has not been verified.',
-    waitKicker: 'The first edition', waitTitle: 'Receive the truth before anyone else.', footer: 'Made with truth in Mexico City.'
+    cta: 'Join the list',
+    lang: 'Español',
+    langCode: 'ES',
+    chapters: { portada: 'Title', pausa: 'The pause', regla: 'Nothing is permanent', verdad: 'The truth', edicion: 'Edition 01', libro: 'The book', encargo: 'Commissions', colofon: 'Colophon' },
+    title: { kicker: 'House of editions · Mexico City', a: 'Find', b: 'your truth.', note: 'Limited-edition teas. One season, one story, and one truth that does not repeat.' },
+    pausa: { h: 'Tea is the pause.', p: ['A rooftop at the end of the afternoon. Two cups. The city is still loud below.', 'Tecito was born in Mexico City for the moment you lower the noise and listen.'] },
+    regla: { h: 'We do not sell an endless catalog.', p: 'We make finite editions. Tea is the pause. The tag is the message. The edition is the memory.', cycle: ['It appears once.', 'It lives one season.', 'Then it retires.'], housesLabel: 'Four seasonal houses', houses: [['Rebirth', 'Spring'], ['Fire', 'Summer'], ['Harvest', 'Autumn'], ['Refuge', 'Winter']] },
+    verdad: { h: 'The tag does not decorate the cup.', h2: 'It completes the ritual.', next: 'Another truth' },
+    edicion: { label: 'Edition 01', name: 'Harvest', origin: 'Curated in CDMX', h: 'One season. One chance.', p: 'Harvest will be our first edition: warm, spiced and deliberately finite. Every package will carry a bilingual series of truths written only for it. When it ends, it retires.' },
+    encargo: { h: 'Do not put your logo on a box. Create an edition people want to keep.', rows: [['Hotels', 'An exclusive edition for arrival, rest, or the in-room ritual.'], ['Brands and teams', 'Gifts with a story, a season, and an identity of their own.'], ['Nonprofits', 'A fundraising edition with a defined contribution and traceable impact.']], note: 'Every commission combines tea curation, narrative, packaging and a truth series. Custom formulation depends on confirmed supplier capability; we do not promise what has not been verified.' },
+    colofon: { label: 'Colophon', h: 'Receive the truth before anyone else.', p: 'Tecito de La Verdad is a house of tea editions from Mexico City. The first edition is announced first to the people on the list.', small: 'Made with truth in Mexico City. © 2026' }
   }
 };
 
@@ -41,52 +50,161 @@ const truths = [
   { es: 'Hay respuestas que llegan cuando dejas de perseguirlas.', en: 'Some answers arrive when you stop chasing them.' }
 ];
 
+const ORDER = ['portada', 'pausa', 'regla', 'verdad', 'edicion', 'libro', 'encargo', 'colofon'];
+// Ground per chapter: hard cuts, never a gradient between them.
+const GROUND = { portada: 'paper', pausa: 'dark', regla: 'paper', verdad: 'dark', edicion: 'nopal', libro: 'paper', encargo: 'dark', colofon: 'copal' };
+
 export default function Experience() {
+  const root = useRef(null);
   const [lang, setLang] = useState('es');
-  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [chapter, setChapter] = useState('portada');
+  const [truthIndex, setTruthIndex] = useState(0);
+  const [peakSpan, setPeakSpan] = useState('2.6');
   const t = copy[lang];
-  const quote = useMemo(() => truths[quoteIndex][lang], [lang, quoteIndex]);
+
+  useScrollCraft(root, lang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  // Reduced motion: no extra pinned scroll for the tag (hero-depth.md).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPeakSpan('1');
+  }, []);
+
+  // Folio: which chapter holds the middle of the viewport.
+  useEffect(() => {
+    const els = root.current ? root.current.querySelectorAll('[data-chapter]') : [];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setChapter(e.target.getAttribute('data-chapter')); });
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const truth = truths[truthIndex];
+  const number = String(truthIndex + 1).padStart(3, '0');
 
   return (
-    <main className="site">
-      <nav className="nav" aria-label="Navegación principal">
-        <a className="wordmark" href="#top">TECITO<small>DE LA VERDAD</small></a>
-        <div className="nav-links">
-          <a href="#ediciones">{t.nav[0]}</a><a href="#libro">{t.nav[1]}</a><a href="#verdad">{t.nav[2]}</a><a href="#encargos">{t.nav[3]}</a>
-        </div>
-        <div className="nav-side"><button className="lang" type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label="Cambiar idioma">{lang === 'es' ? 'EN' : 'ES'}</button></div>
-      </nav>
+    <div className="tecito" ref={root} data-ground={GROUND[chapter]}>
+      <link rel="stylesheet" href="/scrollcraft/scrollcraft.css" precedence="low" />
 
-      <section className="hero" id="top">
-        <div className="hero-media" aria-hidden="true"><img src={HERO} alt="" /></div>
-        <div className="hero-copy">
-          <p className="eyebrow reveal">{t.heroEyebrow}</p><h1 className="reveal">{t.heroA}<span>{t.heroB}</span></h1>
-          <div className="hero-bottom reveal"><p className="hero-note">{t.heroNote}</p><a className="cta pressable" href="#ediciones">{t.discover} <span aria-hidden="true">↘</span></a></div>
-        </div>
-      </section>
+      <aside className="folio" aria-label={lang === 'en' ? 'House folio' : 'Folio de la casa'}>
+        <a className="folio__mark" href="#portada">TECITO <span>DE LA VERDAD</span></a>
+        <span className="folio__chapter" aria-live="off">{t.chapters[chapter]}</span>
+        <span className="folio__side">
+          <a href="#colofon">{t.cta}</a>
+          <button type="button" className="folio__lang" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label={t.lang}>{t.langCode}</button>
+        </span>
+      </aside>
 
-      <section className="section section-dark" id="verdad"><p className="kicker">{t.ritualKicker}</p><h2 className="display">{t.ritualTitle}</h2><p className="lead">{t.ritualLead}</p></section>
+      <main>
+        {/* Title page: type on paper, no media above the fold. */}
+        <section id="portada" data-chapter="portada" className="ch ch--paper titlepage" data-sc-act="flow">
+          <div className="titlepage__inner" data-sc-in data-sc-stagger="90">
+            <p className="titlepage__kicker">{t.title.kicker}</p>
+            <h1 className="titlepage__h">{t.title.a}<em>{t.title.b}</em></h1>
+            <p className="titlepage__note">{t.title.note}</p>
+          </div>
+        </section>
 
-      <section className="section section-cream" id="ediciones">
-        <div className="edition-grid">
-          <article className="edition-card"><div className="edition-number">{t.editionType}</div><div className="edition-title">{t.editionName}<em>{t.editionSeason}</em></div><div className="edition-meta"><span>{t.editionOrigin}</span><span>TECITO DE LA VERDAD</span></div></article>
-          <div className="edition-copy"><p className="kicker">{t.editionKicker}</p><h3>{t.editionHeading}</h3><p>{t.editionBody}</p><div className="rule" /><a className="cta pressable" href="#lista">{lang === 'en' ? 'Join the list' : 'Entrar a la lista'} <span aria-hidden="true">→</span></a></div>
-        </div>
-        <div className="seasons" aria-label="Ediciones de temporada">{t.seasons.map(([name, season]) => <div className="season" key={name}><strong>{name}</strong><span>{season}</span></div>)}</div>
-      </section>
+        {/* I. La pausa: the layered scene in its own column. */}
+        <section id="pausa" data-chapter="pausa" className="ch ch--dark spread" data-sc-act="flow">
+          <div className="spread__text" data-sc-in data-sc-stagger="80">
+            <h2 className="ch__h">{t.pausa.h}</h2>
+            {t.pausa.p.map((line) => <p key={line} className="ch__p">{line}</p>)}
+          </div>
+          <div className="spread__media">
+            <LayeredScene scene={scenes.pausa} lang={lang} />
+          </div>
+        </section>
 
-      <div id="libro"><Flipbook lang={lang} /></div>
+        {/* II. Nada es permanente: each season revealed as a change of state. */}
+        <section id="regla" data-chapter="regla" className="ch ch--paper rule" data-sc-act="flow">
+          <div className="rule__head">
+            <h2 className="ch__h" data-sc-in>{t.regla.h}</h2>
+            <p className="ch__p" data-sc-in>{t.regla.p}</p>
+          </div>
+          <ol className="rule__cycle">
+            {t.regla.cycle.map((line, i) => (
+              <li key={line} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
+            ))}
+          </ol>
+          <div className="rule__houses" aria-label={t.regla.housesLabel}>
+            {t.regla.houses.map(([name, season], i) => (
+              <div key={name} className="house" data-sc-reveal="left" data-sc-reveal-at={`${0.3 + i * 0.06} ${0.5 + i * 0.06}`}>
+                <strong>{name}</strong><span>{season}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <section className="section section-dark quote-stage" aria-live="polite"><div className="quote-inner"><p className="kicker">{t.quoteKicker}</p><div className="quote-mark">“</div><div className="quote">{quote}</div><div className="quote-meta">TECITO · VERDAD {String(quoteIndex + 1).padStart(3,'0')}</div><button className="quote-next pressable" type="button" onClick={() => setQuoteIndex((quoteIndex + 1) % truths.length)}>{t.nextTruth}</button></div></section>
+        {/* III. La verdad: the peak. The page holds; the tag tears. */}
+        <section id="verdad" data-chapter="verdad" className="ch ch--dark peak" data-sc-act="pin" data-sc-span={peakSpan}>
+          <div data-sc-stage className="peak__stage">
+            <div className="peak__text">
+              <h2 className="ch__h">{t.verdad.h}<em>{t.verdad.h2}</em></h2>
+              <button type="button" className="peak__next pressable" onClick={() => setTruthIndex((truthIndex + 1) % truths.length)}>{t.verdad.next}</button>
+            </div>
+            <TruthTag truth={truth[lang]} number={number} lang={lang} />
+          </div>
+        </section>
 
-      <section className="section section-cream" id="encargos">
-        <div className="commission-grid"><div><p className="kicker">{t.commissionKicker}</p><h2 className="display">{t.commissionTitle}</h2></div><div><div className="commission-list">{t.commissions.map(([n,title,body]) => <div className="commission-row" key={n}><b>{n}</b><div><h3>{title}</h3><p>{body}</p></div></div>)}</div><p className="lead" style={{marginLeft:0, fontSize:'14px'}}>{t.commissionNote}</p></div></div>
-        <InquiryForm lang={lang} />
-      </section>
+        {/* IV. Edición 01. */}
+        <section id="edicion" data-chapter="edicion" className="ch ch--nopal spread spread--flip" data-sc-act="flow">
+          <div className="spread__media">
+            <div className="edition" data-sc-parallax="-0.6">
+              <span className="edition__label">{t.edicion.label}</span>
+              <span className="edition__name">{t.edicion.name}</span>
+              <span className="edition__origin">{t.edicion.origin}</span>
+            </div>
+          </div>
+          <div className="spread__text" data-sc-in data-sc-stagger="80">
+            <h2 className="ch__h">{t.edicion.h}</h2>
+            <p className="ch__p">{t.edicion.p}</p>
+            <a className="ch__link" href="#colofon">{t.cta}</a>
+          </div>
+        </section>
 
-      <section className="section waitlist" id="lista"><div className="waitlist-grid"><div><p className="kicker" style={{color:'rgba(255,255,255,.7)'}}>{t.waitKicker}</p><h2 className="display">{t.waitTitle}</h2></div><WaitlistForm lang={lang} /></div></section>
+        {/* V. El libro de la casa (catalog pages from Supabase). */}
+        <section id="libro" data-chapter="libro" className="ch ch--paper book" data-sc-act="flow">
+          <Flipbook lang={lang} />
+        </section>
 
-      <footer className="footer"><div className="wordmark">TECITO<small>DE LA VERDAD</small></div><small>{t.footer} © 2026</small></footer>
-    </main>
+        {/* VI. Por encargo. */}
+        <section id="encargos" data-chapter="encargo" className="ch ch--dark commission" data-sc-act="flow">
+          <div className="commission__head">
+            <h2 className="ch__h" data-sc-in>{t.encargo.h}</h2>
+          </div>
+          <ol className="commission__rows">
+            {t.encargo.rows.map(([title, body], i) => (
+              <li key={title} data-sc-reveal="up" data-sc-reveal-at={`${0.1 + i * 0.07} ${0.3 + i * 0.07}`}>
+                <h3>{title}</h3><p>{body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="commission__note">{t.encargo.note}</p>
+          <div className="commission__form"><InquiryForm lang={lang} /></div>
+        </section>
+
+        {/* VII. Colofón: the close resolves and holds. */}
+        <section id="colofon" data-chapter="colofon" className="ch ch--copal colophon" data-sc-act="flow">
+          <div className="colophon__plate" data-sc-in data-sc-stagger="80">
+            <p className="colophon__label">{t.colofon.label}</p>
+            <h2 className="ch__h">{t.colofon.h}</h2>
+            <p className="ch__p">{t.colofon.p}</p>
+            <div className="colophon__form"><WaitlistForm lang={lang} /></div>
+          </div>
+          <footer className="colophon__foot">
+            <span className="folio__mark">TECITO <span>DE LA VERDAD</span></span>
+            <small>{t.colofon.small}</small>
+          </footer>
+        </section>
+      </main>
+    </div>
   );
 }

@@ -1,0 +1,3 @@
+pass: served locally with `next start`, no console errors at desktop 1440x900, phone 390x844 or reduced motion; engine hashes match the vendored files (test passes); no scroll cue and no section counter; reduced motion shows every chapter with the tag already open and no extra pinned scroll; no horizontal overflow. Images are stand-ins in these shots (see pages.md), and plate s3 still carries two tiny generated tags until stage 03 cleans it.
+date: 2026-12-09 09:40 America/Mexico_City
+by: builder (Claude, claude-opus-5-5, thread cmsg_013xhtpU4inDneZFuNUnX8WtKLQUVf5jnJtuNfaQSWNAL9); headless Chromium 1440x900, 390x844 and reduced motion. Contact sheets in builder-shots/.
