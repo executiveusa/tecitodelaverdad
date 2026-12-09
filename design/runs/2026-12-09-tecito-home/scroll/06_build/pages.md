@@ -29,3 +29,10 @@ Mounted after hydration by `components/scroll-runtime.js`; re-measured when the 
 - `doctor.mjs`: node and ffmpeg ok; playwright-core, Chrome and KIE_AI_API_KEY missing (optional).
 - `nano-banana.mjs generate "test" --dry-run`: request formed for `gemini-nano-banana-3`; nothing sent.
 - The builder's network cannot reach `v3b.fal.media` or `*.vercel.app`, so local screenshots used a stand-in copy of plate s3 (a browser capture of the same image) for every fal.media image, and an empty catalog for the house book (it then shows its built-in pages).
+
+## Hero and packaging (2026-12-09, Bambu: "everything should be built on the actual T of truth", "packaging is everything")
+
+- Title page is now a pinned act on obsidiana: a gold Bodoni T (the T of té, Tecito and truth) with a tea-tag string; scrolling shrinks it onto the front of the Edición 01 box, which rises into place (`.crest` in `components/experience.css`).
+- Chapter IV is a pinned unboxing: the box turns, the lid lifts, three sachets rise with numbered tags (`components/tea-box.js`, `components/tea-box.css`, `.unbox`).
+- The box is a CSS 3D drawing, labelled on the page as a design drawing; the packaging design itself is a separate task. When renders exist, they replace the faces in `tea-box.css`.
+- Reduced motion: both acts collapse to one viewport, shown in their end state.

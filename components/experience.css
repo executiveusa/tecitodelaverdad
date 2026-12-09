@@ -55,13 +55,50 @@ html:root {
 .folio__lang:hover { color: var(--obsidiana); }
 .tecito[data-ground="paper"] .folio__lang:hover { color: var(--cantera); }
 
-/* ----------------------------------------------------------- title page -- */
-.titlepage { min-height: 100svh; display: grid; align-items: end; }
-.titlepage__inner { max-width: 62rem; }
-.titlepage__kicker { margin: 0 0 2rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
-.titlepage__h { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 1.5rem + 11vw, 11.5rem); line-height: 0.86; letter-spacing: -0.035em; }
-.titlepage__h em { display: block; font-style: italic; font-weight: 400; padding-left: 0.6em; }
-.titlepage__note { margin: 2.5rem 0 0; max-width: 28rem; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem); line-height: 1.55; color: var(--ink-soft); }
+/* ------------------------------------------------- title page: the T --
+   Pinned. --hp follows the engine's --sc-p: the T of Truth shrinks onto the
+   front of the Edición 01 box as the box rises into place. */
+.crest { padding: 0; }
+.crest__stage {
+  --hp: var(--sc-p, 0);
+  --a: clamp(0, calc(var(--hp) / 0.75), 1);
+  --sa: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --bw: min(30rem, 38vw);
+  --tx: calc(var(--bw) * -0.09);
+  --ty: calc(var(--bw) * 0.14);
+  position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center;
+  padding: 0 var(--margin) 0 var(--margin-left); overflow: hidden;
+}
+.crest__text { position: relative; z-index: 2; max-width: 34rem; }
+.crest__kicker { margin: 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #c3b6a5; }
+.crest__tee { margin: 1.1rem 0 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); color: #d9b66c; }
+.crest__h { margin: 2.2rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 1.2rem + 5.2vw, 7.25rem); line-height: 0.9; letter-spacing: -0.03em; }
+.crest__h em { display: block; font-style: italic; font-weight: 400; padding-left: 0.5em; }
+.crest__note { margin: 2rem 0 0; max-width: 26rem; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.6; color: #c3b6a5; }
+.crest__date { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(216, 182, 108, 0.45); max-width: 26rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #d9b66c; }
+
+.crest__mark { position: relative; justify-self: center; width: var(--bw); height: calc(var(--bw) * 0.6); }
+.crest__T {
+  position: absolute; left: 50%; top: 50%; z-index: 1; display: block;
+  transform: translate(-50%, -50%) translateY(calc(var(--sa) * var(--ty, 0px))) translateX(calc(var(--sa) * var(--tx, 0px))) scale(calc(1 - var(--sa) * 0.706));
+  opacity: calc(1 - clamp(0, calc((var(--hp) - 0.66) / 0.12), 1));
+  will-change: transform, opacity;
+}
+.crest__glyph {
+  display: block; font-family: var(--font-display); font-weight: 500; line-height: 0.74;
+  font-size: calc(var(--bw) * 0.6 * 2.1);
+  background: linear-gradient(135deg, #8a6a2f 0%, #e3c27a 32%, #b8964f 52%, #f4e2ad 70%, #8a6a2f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.crest__string { position: absolute; left: 50%; top: 100%; width: 1px; height: 16vh; background: linear-gradient(#b8964f, rgba(184, 150, 79, 0.4)); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
+.crest__tag { position: absolute; left: 50%; top: calc(100% + 16vh); transform: translateX(-50%) rotate(-3deg); transform-origin: 50% 0; padding: 0.9rem 1.2rem 0.8rem; background: var(--paper); color: var(--obsidiana); font-family: var(--font-display); font-style: italic; font-size: 1.1rem; white-space: nowrap; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
+.crest__box {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  --turn: calc(-34 + var(--sa) * 14);
+  opacity: clamp(0, calc((var(--hp) - 0.28) / 0.32), 1);
+  transform: translateY(calc((1 - var(--sa)) * 40vh));
+}
+.crest__box .teabox__t { opacity: clamp(0, calc((var(--hp) - 0.62) / 0.14), 1); }
 
 /* --------------------------------------------------------------- spread --
    Dense asymmetric spread: text in one column, media in its own. */
@@ -123,10 +160,31 @@ html:root {
 }
 .tag__cover-label { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: #5c4f44; }
 
-/* ------------------------------------------------------------- edition -- */
-.edition { aspect-ratio: 4 / 5; max-width: 30rem; background: #171512; color: #f2eadf; border: 1px solid rgba(224, 149, 122, 0.5); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-rows: auto 1fr auto; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.6); }
-.edition__label, .edition__origin { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #d9c9ad; }
-.edition__name { align-self: end; font-family: var(--font-display); font-style: italic; font-size: clamp(3.4rem, 2rem + 5vw, 6.5rem); line-height: 0.9; padding-bottom: 1.5rem; }
+/* ------------------------------------------------ edition: the unboxing --
+   Pinned. --up follows --sc-p: the box turns, the lid lifts, sachets rise. */
+.unbox { padding: 0; }
+.unbox__stage {
+  --up: var(--sc-p, 0);
+  --bw: min(32rem, 40vw);
+  min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  padding: 0 var(--margin) 0 var(--margin-left);
+}
+.unbox__label { margin: 0 0 1.5rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #d9c9ad; }
+.unbox__stage .ch__h { font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem); }
+.unbox__steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.7rem; counter-reset: s; }
+.unbox__steps li {
+  font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.55rem); line-height: 1.25;
+  opacity: clamp(0.22, calc((var(--up) - var(--k) * 0.27 + 0.02) / 0.1), 1);
+  transition: opacity 120ms linear;
+}
+.unbox__p { font-size: 1rem; }
+.unbox__drawing { margin: 1.75rem 0 0; font-size: 0.78rem; line-height: 1.5; color: #cfd6c9; opacity: 0.8; max-width: 26rem; }
+.unbox__media {
+  justify-self: center; padding-top: calc(var(--bw) * 0.7);
+  --turn: calc(-30 + var(--up) * 50);
+  --open: clamp(0, calc((var(--up) - 0.22) / 0.3), 1);
+  --rise: clamp(0, calc((var(--up) - 0.48) / 0.36), 1);
+}
 
 /* --------------------------------------------------------- house book -- */
 .book { padding: 0; }
@@ -172,8 +230,22 @@ html:root {
   .folio__side { grid-auto-flow: column; align-items: center; }
   .folio__side a { display: none; }
   .ch { padding-top: 5.5rem; }
-  .titlepage__h { font-size: clamp(3.4rem, 16vw, 5.5rem); }
-  .titlepage__h em { padding-left: 0.3em; }
+  .ch.crest, .ch.unbox { padding-top: 0; }
+  .crest__stage { --bw: 70vw; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.75rem; }
+  .crest__mark { grid-row: 2; margin-top: 18vh; }
+  .crest__h { margin-top: 1.25rem; font-size: clamp(2.6rem, 12vw, 3.6rem); }
+  .crest__note { display: none; }
+  .crest__date { margin-top: 1.25rem; }
+  .crest__string { height: 8vh; }
+  .crest__tag { top: calc(100% + 8vh); font-size: 0.95rem; }
+  .unbox__stage { --bw: 60vw; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.5rem; }
+  .unbox__media { order: -1; padding-top: calc(var(--bw) * 0.98); margin-bottom: calc(var(--bw) * 0.16); }
+  .unbox__stage .ch__h { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .unbox__label { margin-bottom: 0.75rem; }
+  .unbox__steps { margin-top: 1rem; gap: 0.35rem; }
+  .unbox__steps li { font-size: 1.05rem; }
+  .unbox__p, .unbox .ch__link { display: none; }
+  .unbox__drawing { margin-top: 0.9rem; font-size: 0.72rem; }
   .spread, .spread--flip, .rule__head, .commission { grid-template-columns: minmax(0, 1fr); }
   .spread__media { order: -1; }
   .scene__frame { aspect-ratio: 3 / 4 !important; }
@@ -190,7 +262,6 @@ html:root {
   .tag { width: min(17rem, 72vw); padding-top: 2.5rem; }
   .tag__string { height: 3.2rem; }
   .tag__truth { font-size: 1.15rem; }
-  .edition { max-width: none; aspect-ratio: 5 / 4; }
   .colophon__foot { flex-direction: column; align-items: start; }
 }
 
@@ -199,6 +270,9 @@ html:root {
 @media (prefers-reduced-motion: reduce) {
   .tag { transform: none; }
   .tag__cover { display: none; }
+  .crest__stage { --hp: 1; }
+  .unbox__stage { --up: 0.92; }
+  .unbox__steps li { opacity: 1; }
 }
 
 @media (max-width: 860px) {
