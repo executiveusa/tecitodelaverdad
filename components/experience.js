@@ -21,9 +21,9 @@ const copy = {
     chapters: { portada: 'Portada', pausa: 'La pausa', regla: 'Nada es permanente', verdad: 'La verdad', edicion: 'Edición 01', libro: 'El libro', encargo: 'Por encargo', colofon: 'Colofón' },
     title: { kicker: 'Casa de ediciones · Ciudad de México', a: 'Encuentra', b: 'tu verdad.', note: 'Tés de edición limitada. Una temporada, una historia y una verdad que no se repite.' },
     pausa: { h: 'El té es la pausa.', p: ['Una terraza al final de la tarde. Dos tazas. La ciudad todavía hace ruido abajo.', 'Tecito nace en la Ciudad de México para ese momento en que bajas el ruido y escuchas.'] },
-    regla: { h: 'No vendemos un catálogo infinito.', p: 'Creamos ediciones finitas. El té es la pausa. La etiqueta es el mensaje. La edición es la memoria.', cycle: ['Aparece una vez.', 'Vive una temporada.', 'Después se retira.'], housesLabel: 'Cuatro casas de temporada', houses: [['Renacimiento', 'Primavera'], ['Fuego', 'Verano'], ['Cosecha', 'Otoño'], ['Refugio', 'Invierno']] },
+    regla: { h: 'No vendemos un catálogo infinito.', p: 'Creamos ediciones finitas. El té es la pausa. La etiqueta es el mensaje. La edición es la memoria.', cycle: ['Aparece una vez.', 'Vive una temporada.', 'Después se retira.'], housesLabel: 'Las cuatro temporadas de la Ciudad de México', housesNote: 'Cuatro casas, una por cada temporada de la ciudad. Cada edición nace en una.', houses: [['Posada', 'Diciembre a febrero', 'Noches frías y secas. Ponche, posadas y rosca de Reyes.'], ['Jacaranda', 'Marzo a mayo', 'Días secos y cálidos. Las jacarandas pintan de morado la ciudad.'], ['Aguacero', 'Junio a septiembre', 'La lluvia de cada tarde sobre la ciudad.'], ['Ofrenda', 'Octubre y noviembre', 'Cempasúchil, Día de Muertos y el final de las lluvias.']] },
     verdad: { h: 'La etiqueta no adorna la taza.', h2: 'Termina el ritual.', next: 'Otra verdad' },
-    edicion: { label: 'Edición 01', name: 'Cosecha', origin: 'Curada en CDMX', h: 'Una temporada. Una sola oportunidad.', p: 'Cosecha será nuestra primera edición: cálida, especiada y deliberadamente finita. Cada empaque llevará una serie bilingüe de verdades creada solo para ella. Cuando termina, se retira.' },
+    edicion: { label: 'Edición 01', name: 'Cosecha', origin: 'Curada en CDMX', date: '1 de enero de 2027', house: 'Temporada Posada', h: 'Abre el 1 de enero de 2027.', p: 'Cosecha es nuestra primera edición: cálida, especiada y deliberadamente finita, para las noches frías de Posada. Cada empaque llevará una serie bilingüe de verdades creada solo para ella. Cuando termina la temporada, se retira.' },
     encargo: { h: 'No pongas tu logo en una caja. Crea una edición que la gente quiera conservar.', rows: [['Hoteles', 'Una edición exclusiva para la llegada, el descanso o el ritual de habitación.'], ['Marcas y equipos', 'Regalos con historia, temporada y una identidad propia.'], ['Fundaciones', 'Una edición de recaudación con una contribución definida e impacto trazable.']], note: 'Cada encargo combina selección de té, narrativa, empaque y una serie de verdades. La formulación personalizada depende de la capacidad confirmada del proveedor; no prometemos lo que no esté verificado.' },
     colofon: { label: 'Colofón', h: 'Recibe la verdad antes que nadie.', p: 'Tecito de La Verdad es una casa de ediciones de té de la Ciudad de México. La primera edición se anuncia primero a quien está en la lista.', small: 'Hecho con verdad en la Ciudad de México. © 2026' }
   },
@@ -34,9 +34,9 @@ const copy = {
     chapters: { portada: 'Title', pausa: 'The pause', regla: 'Nothing is permanent', verdad: 'The truth', edicion: 'Edition 01', libro: 'The book', encargo: 'Commissions', colofon: 'Colophon' },
     title: { kicker: 'House of editions · Mexico City', a: 'Find', b: 'your truth.', note: 'Limited-edition teas. One season, one story, and one truth that does not repeat.' },
     pausa: { h: 'Tea is the pause.', p: ['A rooftop at the end of the afternoon. Two cups. The city is still loud below.', 'Tecito was born in Mexico City for the moment you lower the noise and listen.'] },
-    regla: { h: 'We do not sell an endless catalog.', p: 'We make finite editions. Tea is the pause. The tag is the message. The edition is the memory.', cycle: ['It appears once.', 'It lives one season.', 'Then it retires.'], housesLabel: 'Four seasonal houses', houses: [['Rebirth', 'Spring'], ['Fire', 'Summer'], ['Harvest', 'Autumn'], ['Refuge', 'Winter']] },
+    regla: { h: 'We do not sell an endless catalog.', p: 'We make finite editions. Tea is the pause. The tag is the message. The edition is the memory.', cycle: ['It appears once.', 'It lives one season.', 'Then it retires.'], housesLabel: 'The four seasons of Mexico City', housesNote: 'Four houses, one for each season of the city. Every edition is born in one.', houses: [['Posada', 'December to February', 'Cold, dry nights. Ponche, posadas and the Rosca de Reyes.'], ['Jacaranda', 'March to May', 'Dry, warm days. The jacarandas turn the city violet.'], ['Aguacero', 'June to September', 'The rain that falls on the city every afternoon.'], ['Ofrenda', 'October and November', 'Cempasúchil, Día de Muertos and the end of the rains.']] },
     verdad: { h: 'The tag does not decorate the cup.', h2: 'It completes the ritual.', next: 'Another truth' },
-    edicion: { label: 'Edition 01', name: 'Harvest', origin: 'Curated in CDMX', h: 'One season. One chance.', p: 'Harvest will be our first edition: warm, spiced and deliberately finite. Every package will carry a bilingual series of truths written only for it. When it ends, it retires.' },
+    edicion: { label: 'Edition 01', name: 'Cosecha', origin: 'Curated in CDMX', date: 'January 1, 2027', house: 'Posada season', h: 'It opens on January 1, 2027.', p: 'Cosecha is our first edition: warm, spiced and deliberately finite, for the cold Posada nights. Every package will carry a bilingual series of truths written only for it. When its season ends, it retires.' },
     encargo: { h: 'Do not put your logo on a box. Create an edition people want to keep.', rows: [['Hotels', 'An exclusive edition for arrival, rest, or the in-room ritual.'], ['Brands and teams', 'Gifts with a story, a season, and an identity of their own.'], ['Nonprofits', 'A fundraising edition with a defined contribution and traceable impact.']], note: 'Every commission combines tea curation, narrative, packaging and a truth series. Custom formulation depends on confirmed supplier capability; we do not promise what has not been verified.' },
     colofon: { label: 'Colophon', h: 'Receive the truth before anyone else.', p: 'Tecito de La Verdad is a house of tea editions from Mexico City. The first edition is announced first to the people on the list.', small: 'Made with truth in Mexico City. © 2026' }
   }
@@ -134,10 +134,11 @@ export default function Experience() {
               <li key={line} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
             ))}
           </ol>
+          <p className="rule__houses-note" data-sc-in>{t.regla.housesNote}</p>
           <div className="rule__houses" aria-label={t.regla.housesLabel}>
-            {t.regla.houses.map(([name, season], i) => (
+            {t.regla.houses.map(([name, season, note], i) => (
               <div key={name} className="house" data-sc-reveal="left" data-sc-reveal-at={`${0.3 + i * 0.06} ${0.5 + i * 0.06}`}>
-                <strong>{name}</strong><span>{season}</span>
+                <strong>{name}</strong><span>{season}</span><p>{note}</p>
               </div>
             ))}
           </div>
@@ -160,7 +161,7 @@ export default function Experience() {
             <div className="edition" data-sc-parallax="-0.6">
               <span className="edition__label">{t.edicion.label}</span>
               <span className="edition__name">{t.edicion.name}</span>
-              <span className="edition__origin">{t.edicion.origin}</span>
+              <span className="edition__origin">{t.edicion.date} · {t.edicion.house}<br />{t.edicion.origin}</span>
             </div>
           </div>
           <div className="spread__text" data-sc-in data-sc-stagger="80">

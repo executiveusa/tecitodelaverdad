@@ -44,9 +44,28 @@ Status: **draft, waiting on Bambu.** Self-authored from the repository, not from
 
 **It's the site where** the tea tag tears open and tells you a truth.
 
-## Open questions for Bambu
+## Answers from Bambu (2026-12-09 10:14, America/Mexico_City)
 
-1. The current copy says the first edition is **Cosecha, Otoño 2026**. Today is 2026-12-09, so that date is past. Is Cosecha still the first edition, and what date or season should the page say? The new page names Cosecha with no date until you answer.
-2. Does the first edition exist physically yet (blend, tin or box, tags)? Without it, any product image is a concept and the page labels it so.
-3. Is "distinct scenes" right, or do you want one unbroken flight (more expensive)?
-4. Do the truths on the page (five lines in `components/experience.js`) belong to the first edition, or are they examples?
+- First edition date: **"january 1 st"**. The page says the first edition opens on 1 de enero de 2027.
+- Seasons: **"do seasons according to mexico . especially niche down into cdmx"**. The four houses are now the four seasons of the Mexico City year (dates checked against CDMX climate guides on 2026-12-09: dry season November to May, rains June to October, jacaranda bloom March to April):
+  - **Posada**, diciembre a febrero: cold, dry nights; ponche, posadas, rosca de Reyes. Edition 01 opens here.
+  - **Jacaranda**, marzo a mayo: dry, warm days; the jacarandas bloom violet.
+  - **Aguacero**, junio a septiembre: the afternoon rains.
+  - **Ofrenda**, octubre y noviembre: cempasúchil, Día de Muertos, the end of the rains.
+  The house names are proposals; the edition keeps its existing name, Cosecha.
+- Spend: **"yes to nano banana"** (2.50 USD cap), then **"find a free way with a tool just as good use hugging face or something"**. Stages 03 and 04 ran on the free route, see `../04_layers/free-route/README.md`. Nothing was spent.
+
+## Brand context from Bambu's Drive file (read 2026-12-09)
+
+A compiled export of his ChatGPT history for the brand (chats from April 2025 to September 2026). What bears on the site:
+- Thesis: "Every cup contains a truth"; the quote tag is the product and the tea delivers it; Tecito sells reflection.
+- Supplier: Tiesta Tea private label (existing blends, bought in 25-pound lots); Bellocq is the visual benchmark, Yogi the quote-tag benchmark. Custom formulation is not promised until Tiesta confirms it.
+- Model: a House of Editions, four numbered seasonal drops a year, each retired after its season; commissioned editions for hotels, brands and nonprofits; cause editions need legal and tax structuring before launch.
+- Earlier ideas not on the page: four collections Amor, Paz, Gratitud and Verdad with their own colours, and a hotel room ritual card.
+- The figures in that history (startup costs, per-sachet margins) are model estimates, not quotes, so none is used on the page.
+
+## Still open for Bambu
+
+1. Does the first edition exist physically yet (blend, box, tags)? Without it, any product image is a concept and the page labels it so.
+2. Do the five truths on the page belong to Cosecha, or are they examples?
+3. The house names (Posada, Jacaranda, Aguacero, Ofrenda) are proposals.

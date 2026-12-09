@@ -66,6 +66,8 @@ Opening: the scene sits as photographed. Midpoint: the skyline has dropped behin
 
 Until stage 04 passes, the column shows plate s3 as one flat image with no parallax, and the page says nothing about depth it does not have.
 
+**Revised 2026-12-09 (free route, see `../04_layers/free-route/README.md`):** three planes, not four. The railing could not be cut cleanly without the paid decompose, so it stays with the city; the man could not be separated from the table he touches. Built stack: 0 sky (rate -0.7), 1 city with railing, roof and the woman in her chair (rate -0.35), 2 the man with the table and tea set (rate 0). Rates are about half the plan so the rebuilt strips behind the subjects stay out of sight. Phone uses the same stack with a crop, not its own composition.
+
 ## Rendering method
 
 Generated photograph (no real product or venue exists yet), cleaned of every baked letter.

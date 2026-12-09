@@ -17,7 +17,12 @@ Mounted after hydration by `components/scroll-runtime.js`; re-measured when the 
 
 ## Where the planned layers plug in
 
-`lib/scenes.js`: chapter I's `layers` and `phoneLayers` are empty, so the page shows plate s3 as a still with no parallax. When stage 04 passes, list the planes there (file, rate); `components/layered-scene.js` loads every plane before it swaps out the poster.
+`lib/scenes.js` lists chapter I's three planes (`public/scenes/p1/`, rates -0.7, -0.35, 0) and the cleaned poster. `components/layered-scene.js` always mounts the poster underneath and the planes over it (planes fade in once all have loaded, so the engine measures them from the first layout). Planes are overscanned 7% top and bottom so their travel never shows an edge. `phoneLayers` is empty: the phone uses the same stack with `object-position: 12% 50%`.
+
+## Content changes on 2026-12-09
+
+- First edition date: 1 de enero de 2027 (Bambu). The edition card reads "1 de enero de 2027 · Temporada Posada".
+- The four houses are the four CDMX seasons: Posada, Jacaranda, Aguacero, Ofrenda, each with months and one line.
 
 ## Preflight (builder's container, 2026-12-09)
 

@@ -34,26 +34,26 @@ export default function LayeredScene({ scene, lang }) {
     return () => { alive = false; };
   }, [layers]);
 
-  const layered = layers.length > 0 && ready;
+  const layered = layers.length > 0;
 
   return (
     <figure className={`scene ${layered ? 'scene--layered' : 'scene--still'}`}>
       <div className="scene__frame" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
-        {layered ? (
-          layers.map((layer, i) => (
-            <img
-              key={layer.src}
-              className="scene__plane"
-              src={layer.src}
-              alt={i === 0 ? scene.alt[lang] : ''}
-              style={{ zIndex: i + 1 }}
-              data-sc-parallax={String(layer.rate)}
-              decoding="async"
-            />
-          ))
-        ) : (
-          <img className="scene__still" src={scene.poster} alt={scene.alt[lang]} decoding="async" />
-        )}
+        {/* The poster always renders; the planes render from the start (so the
+            scroll engine finds them when it mounts) but stay invisible until
+            every plane has loaded. */}
+        <img className="scene__still" src={scene.poster} alt={layered ? '' : scene.alt[lang]} decoding="async" />
+        {layers.map((layer, i) => (
+          <img
+            key={layer.src}
+            className="scene__plane"
+            src={layer.src}
+            alt={i === 0 ? scene.alt[lang] : ''}
+            style={{ zIndex: i + 1, opacity: ready ? 1 : 0 }}
+            data-sc-parallax={String(layer.rate)}
+            decoding="async"
+          />
+        ))}
         <div className="scene__floor" aria-hidden="true" />
       </div>
       <figcaption>{scene.caption[lang]}</figcaption>
