@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Flipbook from './flipbook';
 import LayeredScene from './layered-scene';
 import TruthTag from './truth-tag';
-import TeaBox from './tea-box';
 import { InquiryForm, WaitlistForm } from './business-forms';
 import { useScrollCraft } from './scroll-runtime';
 import { scenes } from '../lib/scenes';
@@ -20,11 +19,11 @@ const copy = {
     lang: 'English',
     langCode: 'EN',
     chapters: { portada: 'Portada', pausa: 'La pausa', regla: 'Nada es permanente', verdad: 'La verdad', edicion: 'Edición 01', libro: 'El libro', encargo: 'Por encargo', colofon: 'Colofón' },
-    title: { kicker: 'Casa de ediciones · Ciudad de México', tee: 'La T del té, de Tecito y de truth.', a: 'Encuentra', b: 'tu verdad.', note: 'Tés de edición limitada. Una temporada, una historia y una verdad que no se repite.', date: 'Edición 01 · abre el 1 de enero de 2027', tag: 'La verdad' },
+    title: { kicker: 'Casa de ediciones · Ciudad de México', tee: 'La T del té, de Tecito y de truth.', a: 'Encuentra', b: 'tu verdad.', note: 'Tés de edición limitada. Una temporada, una historia y una verdad que no se repite.', date: 'Edición 01 · abre el 1 de enero de 2027', tag: 'La verdad', render: 'Render del empaque de la Edición 01: caja crema con la T calada, una taza de té y las etiquetas de la verdad.' },
     pausa: { h: 'El té es la pausa.', p: ['Una terraza al final de la tarde. Dos tazas. La ciudad todavía hace ruido abajo.', 'Tecito nace en la Ciudad de México para ese momento en que bajas el ruido y escuchas.'] },
     regla: { h: 'No vendemos un catálogo infinito.', p: 'Creamos ediciones finitas. El té es la pausa. La etiqueta es el mensaje. La edición es la memoria.', cycle: ['Aparece una vez.', 'Vive una temporada.', 'Después se retira.'], housesLabel: 'Las cuatro temporadas de la Ciudad de México', housesNote: 'Cuatro casas, una por cada temporada de la ciudad. Cada edición nace en una.', houses: [['Posada', 'Diciembre a febrero', 'Noches frías y secas. Ponche, posadas y rosca de Reyes.'], ['Jacaranda', 'Marzo a mayo', 'Días secos y cálidos. Las jacarandas pintan de morado la ciudad.'], ['Aguacero', 'Junio a septiembre', 'La lluvia de cada tarde sobre la ciudad.'], ['Ofrenda', 'Octubre y noviembre', 'Cempasúchil, Día de Muertos y el final de las lluvias.']] },
     verdad: { h: 'La etiqueta no adorna la taza.', h2: 'Termina el ritual.', next: 'Otra verdad' },
-    edicion: { label: 'Edición 01', name: 'Cosecha', origin: 'Curada en CDMX', date: '1 de enero de 2027', house: 'Temporada Posada', steps: ['La caja: la T de la Verdad, en oro.', 'Dentro, cada sobre lleva su etiqueta.', 'Y cada etiqueta, una verdad numerada.'], drawing: 'Dibujo del empaque, todavía en diseño. Las fotos del producto llegan antes del lanzamiento.', h: 'Abre el 1 de enero de 2027.', p: 'Cosecha es nuestra primera edición: cálida, especiada y deliberadamente finita, para las noches frías de Posada. Cada empaque llevará una serie bilingüe de verdades creada solo para ella. Cuando termina la temporada, se retira.' },
+    edicion: { label: 'Edición 01', name: 'Cosecha', origin: 'Curada en CDMX', date: '1 de enero de 2027', house: 'Temporada Posada', steps: ['El estuche: una T calada en papel crema.', 'Dentro, un cajón color copal guarda la verdad.', 'Al abrirlo, la verdad se lee completa.'], drawing: 'Renders del empaque en diseño, no fotos del producto. Las fotos llegan antes del lanzamiento.', drawer: 'Caja de la Edición 01: el cajón color copal sale del estuche crema y muestra la verdad.', h: 'Abre el 1 de enero de 2027.', p: 'Cosecha es nuestra primera edición: cálida, especiada y deliberadamente finita, para las noches frías de Posada. Cada empaque llevará una serie bilingüe de verdades creada solo para ella. Cuando termina la temporada, se retira.' },
     encargo: { h: 'No pongas tu logo en una caja. Crea una edición que la gente quiera conservar.', rows: [['Hoteles', 'Una edición exclusiva para la llegada, el descanso o el ritual de habitación.'], ['Marcas y equipos', 'Regalos con historia, temporada y una identidad propia.'], ['Fundaciones', 'Una edición de recaudación con una contribución definida e impacto trazable.']], note: 'Cada encargo combina selección de té, narrativa, empaque y una serie de verdades. La formulación personalizada depende de la capacidad confirmada del proveedor; no prometemos lo que no esté verificado.' },
     colofon: { label: 'Colofón', h: 'Recibe la verdad antes que nadie.', p: 'Tecito de La Verdad es una casa de ediciones de té de la Ciudad de México. La primera edición se anuncia primero a quien está en la lista.', small: 'Hecho con verdad en la Ciudad de México. © 2026' }
   },
@@ -33,11 +32,11 @@ const copy = {
     lang: 'Español',
     langCode: 'ES',
     chapters: { portada: 'Title', pausa: 'The pause', regla: 'Nothing is permanent', verdad: 'The truth', edicion: 'Edition 01', libro: 'The book', encargo: 'Commissions', colofon: 'Colophon' },
-    title: { kicker: 'House of editions · Mexico City', tee: 'The T of tea, of Tecito and of truth.', a: 'Find', b: 'your truth.', note: 'Limited-edition teas. One season, one story, and one truth that does not repeat.', date: 'Edition 01 · opens January 1, 2027', tag: 'The truth' },
+    title: { kicker: 'House of editions · Mexico City', tee: 'The T of tea, of Tecito and of truth.', a: 'Find', b: 'your truth.', note: 'Limited-edition teas. One season, one story, and one truth that does not repeat.', date: 'Edition 01 · opens January 1, 2027', tag: 'The truth', render: 'Render of the Edition 01 packaging: a cream box with the T cut out, a cup of tea and the truth tags.' },
     pausa: { h: 'Tea is the pause.', p: ['A rooftop at the end of the afternoon. Two cups. The city is still loud below.', 'Tecito was born in Mexico City for the moment you lower the noise and listen.'] },
     regla: { h: 'We do not sell an endless catalog.', p: 'We make finite editions. Tea is the pause. The tag is the message. The edition is the memory.', cycle: ['It appears once.', 'It lives one season.', 'Then it retires.'], housesLabel: 'The four seasons of Mexico City', housesNote: 'Four houses, one for each season of the city. Every edition is born in one.', houses: [['Posada', 'December to February', 'Cold, dry nights. Ponche, posadas and the Rosca de Reyes.'], ['Jacaranda', 'March to May', 'Dry, warm days. The jacarandas turn the city violet.'], ['Aguacero', 'June to September', 'The rain that falls on the city every afternoon.'], ['Ofrenda', 'October and November', 'Cempasúchil, Día de Muertos and the end of the rains.']] },
     verdad: { h: 'The tag does not decorate the cup.', h2: 'It completes the ritual.', next: 'Another truth' },
-    edicion: { label: 'Edition 01', name: 'Cosecha', origin: 'Curated in CDMX', date: 'January 1, 2027', house: 'Posada season', steps: ['The box: the T of Truth, in gold.', 'Inside, every sachet carries its tag.', 'And every tag, a numbered truth.'], drawing: 'A drawing of the packaging, still in design. Product photos arrive before launch.', h: 'It opens on January 1, 2027.', p: 'Cosecha is our first edition: warm, spiced and deliberately finite, for the cold Posada nights. Every package will carry a bilingual series of truths written only for it. When its season ends, it retires.' },
+    edicion: { label: 'Edition 01', name: 'Cosecha', origin: 'Curated in CDMX', date: 'January 1, 2027', house: 'Posada season', steps: ['The sleeve: a T cut into cream paper.', 'Inside, a copal drawer holds the truth.', 'Pull it open and the whole truth reads.'], drawing: 'Packaging renders in design, not product photos. Photos arrive before launch.', drawer: 'The Edition 01 box: the copal drawer slides out of the cream sleeve and shows the truth.', h: 'It opens on January 1, 2027.', p: 'Cosecha is our first edition: warm, spiced and deliberately finite, for the cold Posada nights. Every package will carry a bilingual series of truths written only for it. When its season ends, it retires.' },
     encargo: { h: 'Do not put your logo on a box. Create an edition people want to keep.', rows: [['Hotels', 'An exclusive edition for arrival, rest, or the in-room ritual.'], ['Brands and teams', 'Gifts with a story, a season, and an identity of their own.'], ['Nonprofits', 'A fundraising edition with a defined contribution and traceable impact.']], note: 'Every commission combines tea curation, narrative, packaging and a truth series. Custom formulation depends on confirmed supplier capability; we do not promise what has not been verified.' },
     colofon: { label: 'Colophon', h: 'Receive the truth before anyone else.', p: 'Tecito de La Verdad is a house of tea editions from Mexico City. The first edition is announced first to the people on the list.', small: 'Made with truth in Mexico City. © 2026' }
   }
@@ -53,7 +52,7 @@ const truths = [
 
 const ORDER = ['portada', 'pausa', 'regla', 'verdad', 'edicion', 'libro', 'encargo', 'colofon'];
 // Ground per chapter: hard cuts, never a gradient between them.
-const GROUND = { portada: 'dark', pausa: 'dark', regla: 'paper', verdad: 'dark', edicion: 'nopal', libro: 'paper', encargo: 'dark', colofon: 'copal' };
+const GROUND = { portada: 'paper', pausa: 'dark', regla: 'paper', verdad: 'dark', edicion: 'nopal', libro: 'paper', encargo: 'dark', colofon: 'copal' };
 
 export default function Experience() {
   const root = useRef(null);
@@ -107,7 +106,7 @@ export default function Experience() {
 
       <main>
         {/* Title page: the T of Truth. Scroll shrinks it onto the Edición 01 box. */}
-        <section id="portada" data-chapter="portada" className="ch ch--dark crest" data-sc-act="pin" data-sc-span={heroSpan}>
+        <section id="portada" data-chapter="portada" className="ch ch--paper crest" data-sc-act="pin" data-sc-span={heroSpan}>
           <div data-sc-stage className="crest__stage">
             <div className="crest__text">
               <p className="crest__kicker">{t.title.kicker}</p>
@@ -122,7 +121,10 @@ export default function Experience() {
                 <span className="crest__string" />
                 <span className="crest__tag">{t.title.tag}</span>
               </div>
-              <div className="crest__box"><TeaBox edition={t.edicion.name} lang={lang} /></div>
+              <picture className="crest__render">
+                <source media="(max-width: 860px)" srcSet="/scenes/box/ventana-hero-phone.webp" />
+                <img src="/scenes/box/ventana-hero-desktop.webp" alt={t.title.render} />
+              </picture>
             </div>
           </div>
         </section>
@@ -183,7 +185,13 @@ export default function Experience() {
               <a className="ch__link" href="#colofon">{t.cta}</a>
               <p className="unbox__drawing">{t.edicion.drawing}</p>
             </div>
-            <div className="unbox__media"><TeaBox edition={t.edicion.name} lang={lang} /></div>
+            <div className="unbox__media">
+              <div className="drawer" role="img" aria-label={t.edicion.drawer}>
+                <img className="drawer__inside" src="/scenes/box/ventana-0-sleeve-inside.webp" alt="" />
+                <img className="drawer__face" src="/scenes/box/ventana-1-drawer.webp" alt="" />
+                <img className="drawer__sleeve" src="/scenes/box/ventana-2-sleeve.webp" alt="" />
+              </div>
+            </div>
           </div>
         </section>
 

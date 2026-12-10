@@ -36,3 +36,10 @@ Mounted after hydration by `components/scroll-runtime.js`; re-measured when the 
 - Chapter IV is a pinned unboxing: the box turns, the lid lifts, three sachets rise with numbered tags (`components/tea-box.js`, `components/tea-box.css`, `.unbox`).
 - The box is a CSS 3D drawing, labelled on the page as a design drawing; the packaging design itself is a separate task. When renders exist, they replace the faces in `tea-box.css`.
 - Reduced motion: both acts collapse to one viewport, shown in their end state.
+
+## La ventana packaging (2026-12-10, Bambu picked La ventana and said "Swap them in")
+
+- Images in `public/scenes/box/` come from the packaging work (chief-of-staff channel, `tecito-packaging/b-la-ventana/site/`): two renders of the set (desktop 16:9, phone 3:4) and three aligned layers for the drawer (sleeve inside, copal drawer, cream sleeve with the T cut out). All are renders, not product photos.
+- Title page is now on paper: a copal T settles into the T window of the box as the render fades in. On desktop the render fills the right 60% at full height, cropped to the box; on phone it sits at the bottom.
+- Chapter IV: the copal drawer slides 42% out of the sleeve as you scroll, so the whole truth reads.
+- The CSS 3D box (`components/tea-box.*`) is removed.

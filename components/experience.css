@@ -56,50 +56,45 @@ html:root {
 .tecito[data-ground="paper"] .folio__lang:hover { color: var(--cantera); }
 
 /* ------------------------------------------------- title page: the T --
-   Pinned. --hp follows the engine's --sc-p: the T of Truth shrinks onto the
-   front of the Edición 01 box as the box rises into place. */
+   Pinned on paper. --hp follows the engine's --sc-p: the T of Truth settles
+   into the cut-out window of the La ventana box as the render fades in.
+   --iw/--ih/--il/--it place the render; --tx/--ty/--cap are its T window. */
 .crest { padding: 0; }
 .crest__stage {
   --hp: var(--sc-p, 0);
   --a: clamp(0, calc(var(--hp) / 0.75), 1);
   --sa: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
-  --bw: min(30rem, 38vw);
-  --tx: calc(var(--bw) * -0.09);
-  --ty: calc(var(--bw) * 0.14);
-  position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center;
+  /* Desktop: the render fills the right 60% at full height, cropped to the box. */
+  --fw: 60vw; --sw: 177.78svh; --off: calc((var(--sw) - var(--fw)) * 0.85);
+  --s0: 0.75; --y0: 6vh;
+  --tx: calc(100vw - var(--fw) + var(--sw) * 0.694 - var(--off)); --ty: calc(100svh * 0.355); --cap: calc(100svh * 0.335);
+  position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center;
   padding: 0 var(--margin) 0 var(--margin-left); overflow: hidden;
 }
-.crest__text { position: relative; z-index: 2; max-width: 34rem; }
-.crest__kicker { margin: 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #c3b6a5; }
-.crest__tee { margin: 1.1rem 0 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); color: #d9b66c; }
-.crest__h { margin: 2.2rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 1.2rem + 5.2vw, 7.25rem); line-height: 0.9; letter-spacing: -0.03em; }
+.crest__text { position: relative; z-index: 2; max-width: 30rem; }
+.crest__kicker { margin: 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
+.crest__tee { margin: 1.1rem 0 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); color: var(--copal); }
+.crest__h { margin: 2.2rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 1.2rem + 5vw, 7rem); line-height: 0.9; letter-spacing: -0.03em; }
 .crest__h em { display: block; font-style: italic; font-weight: 400; padding-left: 0.5em; }
-.crest__note { margin: 2rem 0 0; max-width: 26rem; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.6; color: #c3b6a5; }
-.crest__date { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(216, 182, 108, 0.45); max-width: 26rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #d9b66c; }
+.crest__note { margin: 2rem 0 0; max-width: 24rem; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.6; color: var(--ink-soft); }
+.crest__date { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(181, 95, 63, 0.5); max-width: 24rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--copal); }
 
-.crest__mark { position: relative; justify-self: center; width: var(--bw); height: calc(var(--bw) * 0.6); }
+.crest__mark { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.crest__render {
+  position: absolute; right: 0; top: 0; width: var(--fw); height: 100%;
+  opacity: clamp(0, calc((var(--hp) - 0.3) / 0.38), 1);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%); mask-image: linear-gradient(to right, transparent 0, #000 18%);
+}
+.crest__render img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
 .crest__T {
-  position: absolute; left: 50%; top: 50%; z-index: 1; display: block;
-  transform: translate(-50%, -50%) translateY(calc(var(--sa) * var(--ty, 0px))) translateX(calc(var(--sa) * var(--tx, 0px))) scale(calc(1 - var(--sa) * 0.706));
-  opacity: calc(1 - clamp(0, calc((var(--hp) - 0.66) / 0.12), 1));
+  position: absolute; left: var(--tx); top: var(--ty); z-index: 2; display: block;
+  transform: translate(-50%, -50%) translateY(calc((1 - var(--sa)) * var(--y0))) scale(calc(1 + (1 - var(--sa)) * var(--s0)));
+  opacity: calc(1 - clamp(0, calc((var(--hp) - 0.7) / 0.14), 1));
   will-change: transform, opacity;
 }
-.crest__glyph {
-  display: block; font-family: var(--font-display); font-weight: 500; line-height: 0.74;
-  font-size: calc(var(--bw) * 0.6 * 2.1);
-  background: linear-gradient(135deg, #8a6a2f 0%, #e3c27a 32%, #b8964f 52%, #f4e2ad 70%, #8a6a2f 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.crest__string { position: absolute; left: 50%; top: 100%; width: 1px; height: 16vh; background: linear-gradient(#b8964f, rgba(184, 150, 79, 0.4)); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
-.crest__tag { position: absolute; left: 50%; top: calc(100% + 16vh); transform: translateX(-50%) rotate(-3deg); transform-origin: 50% 0; padding: 0.9rem 1.2rem 0.8rem; background: var(--paper); color: var(--obsidiana); font-family: var(--font-display); font-style: italic; font-size: 1.1rem; white-space: nowrap; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
-.crest__box {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  --turn: calc(-34 + var(--sa) * 14);
-  opacity: clamp(0, calc((var(--hp) - 0.28) / 0.32), 1);
-  transform: translateY(calc((1 - var(--sa)) * 40vh));
-}
-.crest__box .teabox__t { opacity: clamp(0, calc((var(--hp) - 0.62) / 0.14), 1); }
-
+.crest__glyph { display: block; font-family: var(--font-display); font-weight: 500; line-height: 0.74; font-size: calc(var(--cap) / 0.74); color: #bf6440; }
+.crest__string { position: absolute; left: 50%; top: 100%; width: 1px; height: 12vh; background: linear-gradient(#bf6440, rgba(191, 100, 64, 0.35)); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
+.crest__tag { position: absolute; left: 50%; top: calc(100% + 12vh); transform: translateX(-50%) rotate(-3deg); transform-origin: 50% 0; padding: 0.7rem 1rem 0.6rem; background: #fbf7f1; border: 1px solid rgba(23, 21, 18, 0.1); color: var(--obsidiana); font-family: var(--font-display); font-style: italic; font-size: 0.95rem; white-space: nowrap; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.45); opacity: calc(1 - clamp(0, calc(var(--hp) / 0.2), 1)); }
 /* --------------------------------------------------------------- spread --
    Dense asymmetric spread: text in one column, media in its own. */
 .spread { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
@@ -165,7 +160,7 @@ html:root {
 .unbox { padding: 0; }
 .unbox__stage {
   --up: var(--sc-p, 0);
-  --bw: min(32rem, 40vw);
+  --dw: min(19rem, 26vw);
   min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
   padding: 0 var(--margin) 0 var(--margin-left);
 }
@@ -179,12 +174,11 @@ html:root {
 }
 .unbox__p { font-size: 1rem; }
 .unbox__drawing { margin: 1.75rem 0 0; font-size: 0.78rem; line-height: 1.5; color: #cfd6c9; opacity: 0.8; max-width: 26rem; }
-.unbox__media {
-  justify-self: center; padding-top: calc(var(--bw) * 0.7);
-  --turn: calc(-30 + var(--up) * 50);
-  --open: clamp(0, calc((var(--up) - 0.22) / 0.3), 1);
-  --rise: clamp(0, calc((var(--up) - 0.48) / 0.36), 1);
-}
+.unbox__media { justify-self: center; padding-top: calc(var(--dw) * 0.66); --pull: clamp(0, calc((var(--up) - 0.18) / 0.55), 1); }
+.drawer { position: relative; width: var(--dw); aspect-ratio: 1800 / 2800; }
+.drawer img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.drawer__face { transform: translateY(calc(var(--pull) * -42%)); will-change: transform; }
+.drawer__sleeve { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35)); }
 
 /* --------------------------------------------------------- house book -- */
 .book { padding: 0; }
@@ -231,15 +225,16 @@ html:root {
   .folio__side a { display: none; }
   .ch { padding-top: 5.5rem; }
   .ch.crest, .ch.unbox { padding-top: 0; }
-  .crest__stage { --bw: 70vw; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.75rem; }
-  .crest__mark { grid-row: 2; margin-top: 18vh; }
+  .crest__stage { --iw: 125vw; --ih: calc(var(--iw) * 1.3333); --il: calc((100vw - var(--iw)) * 0.85); --it: calc(100svh - var(--ih)); --tx: calc(var(--il) + var(--iw) * 0.696); --ty: calc(var(--it) + var(--ih) * 0.43); --cap: calc(var(--ih) * 0.219); --s0: 0.45; --y0: 6vh; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.75rem; }
+  .crest__render { left: var(--il); top: var(--it); right: auto; width: var(--iw); height: var(--ih); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%); }
+  .crest__render img { object-position: 50% 50%; }
   .crest__h { margin-top: 1.25rem; font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .crest__note { display: none; }
   .crest__date { margin-top: 1.25rem; }
-  .crest__string { height: 8vh; }
-  .crest__tag { top: calc(100% + 8vh); font-size: 0.95rem; }
-  .unbox__stage { --bw: 60vw; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.5rem; }
-  .unbox__media { order: -1; padding-top: calc(var(--bw) * 0.98); margin-bottom: calc(var(--bw) * 0.16); }
+  .crest__string { height: 6vh; }
+  .crest__tag { top: calc(100% + 6vh); font-size: 0.85rem; }
+  .unbox__stage { --dw: 40vw; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding-top: 4.5rem; }
+  .unbox__media { order: -1; padding-top: calc(var(--dw) * 0.66); margin-bottom: 1.25rem; }
   .unbox__stage .ch__h { font-size: clamp(1.7rem, 7vw, 2.2rem); }
   .unbox__label { margin-bottom: 0.75rem; }
   .unbox__steps { margin-top: 1rem; gap: 0.35rem; }
