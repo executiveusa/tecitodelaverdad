@@ -19,17 +19,20 @@ export default function ControlRoom() {
   const [runs, setRuns] = useState([]);
   const [integrations, setIntegrations] = useState([]);
   const [tasks, setTasks] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [reviewsReady, setReviewsReady] = useState(true);
   const [error, setError] = useState('');
 
   async function refresh() {
     setError('');
-    const [summaryRes, waitRes, inquiryRes, runRes, integrationRes, taskRes] = await Promise.all([
+    const [summaryRes, waitRes, inquiryRes, runRes, integrationRes, taskRes, reviewRes] = await Promise.all([
       supabase.rpc('tecito_dashboard_summary'),
       supabase.rpc('tecito_admin_waitlist', { p_limit: 50 }),
       supabase.rpc('tecito_admin_inquiries', { p_limit: 50 }),
       supabase.rpc('tecito_admin_agent_runs', { p_limit: 30 }),
       supabase.rpc('tecito_admin_integrations'),
-      supabase.rpc('tecito_admin_tasks')
+      supabase.rpc('tecito_admin_tasks'),
+      supabase.rpc('tecito_admin_reviews', { p_status: null, p_limit: 100 })
     ]);
     if (summaryRes.error) setError('Tu sesión existe, pero no tiene acceso a Tecito.');
     setSummary(summaryRes.data || null);
@@ -38,6 +41,9 @@ export default function ControlRoom() {
     setRuns(runRes.data || []);
     setIntegrations(integrationRes.data || []);
     setTasks(taskRes.data || []);
+    // Before the reviews migration is applied this RPC does not exist; say so instead of showing an empty queue.
+    setReviewsReady(!reviewRes.error);
+    setReviews(reviewRes.data || []);
   }
 
   useEffect(() => {
@@ -68,6 +74,11 @@ export default function ControlRoom() {
 
   async function updateTask(id, status) {
     await supabase.rpc('tecito_update_task_status', { p_id: id, p_status: status });
+    await refresh();
+  }
+
+  async function moderateReview(id, status) {
+    await supabase.rpc('tecito_moderate_review', { p_id: id, p_status: status });
     await refresh();
   }
 
@@ -132,6 +143,28 @@ export default function ControlRoom() {
             {integrations.map((item) => <div className="control-row integration-row" key={item.id}><div><strong>{item.name}</strong><small>{item.category}</small>{item.note && <p>{item.note}</p>}</div><span className={`integration-status ${item.status}`}>{item.status.replace('_',' ')}</span></div>)}
           </div>
         </article>
+      </section>
+
+      <section className="control-panel control-agent-panel">
+        <div className="control-panel-head"><div><p className="kicker">Ritual QR</p><h2>Opiniones</h2></div><span>{reviews.filter((r) => r.status === 'pending').length} por revisar</span></div>
+        <div className="control-list">
+          {!reviewsReady && <p className="control-empty">Las opiniones aún no están activas: falta aplicar la migración <code>supabase/migrations/20261210140000_tecito_reviews.sql</code>.</p>}
+          {reviewsReady && reviews.length === 0 && <p className="control-empty">Aún no hay opiniones.</p>}
+          {reviews.map((r) => <div className="control-row" key={r.id}>
+            <div>
+              <strong>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)} · {r.tea_slug}</strong>
+              <small>{r.display_name || 'sin nombre'}{r.city ? ` · ${r.city}` : ''} · {r.locale.toUpperCase()} · {r.source} · {r.publish_consent ? 'permite publicar' : 'NO permite publicar'}</small>
+              {r.body && <p>{r.body}</p>}
+            </div>
+            <select value={r.status} onChange={(e) => moderateReview(r.id, e.target.value)} aria-label="Estado de la opinión">
+              <option value="pending">pendiente</option>
+              <option value="approved" disabled={!r.publish_consent}>aprobada{r.publish_consent ? '' : ' (sin permiso)'}</option>
+              <option value="hidden">oculta</option>
+              <option value="rejected">rechazada</option>
+            </select>
+          </div>)}
+        </div>
+        <p className="control-empty">Revisa por spam, ofensas o datos personales, no por si la opinión es negativa. Solo las aprobadas con permiso aparecen en <a href="/opiniones">/opiniones</a>.</p>
       </section>
 
       <section className="control-panel control-agent-panel">
