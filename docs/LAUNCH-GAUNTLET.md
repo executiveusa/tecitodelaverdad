@@ -16,3 +16,6 @@ Approve vector identity and actual physical sachet dimensions. Verify food conta
 Independent review cleared; CI on exact candidate; rollback deployment ID and access verified; authorized owner confirms production cutover. No shared Supabase migration without review, isolation and rollback. Verify production after release, revert on broken lead capture.
 ## Sales test
 5 discovery kits, 10 qualified prospects, 3 proposals, 1 paid setup. No bulk inventory. Prepare sample only after actual cost and packaging approval. Supplier bills hotel directly where agreed; Tecito invoices service fee. Fee-only fallback if supplier commission unavailable.
+
+## Preview evidence — 2026-12-10
+Vercel READY, deployment dpl_5HJCm1mhNTwvzkM51jMLqxXf5MBY, exact deployed Git SHA 92bd0d4c4f1df861ff1d05c2fe65ed561b9a214f. Vercel authenticated fetch returned HTTP 200 with expected application HTML for /, /hospitalidad, /tes, /ritual?tea=maui-mango, /diario and /login. Unauthenticated external probes returned Vercel login; protection remains enabled, temporary share access generated for the owner only (never commit access links). This is server-rendered route evidence, not an interactive browser or data-submission test. No production promotion or database mutation.
