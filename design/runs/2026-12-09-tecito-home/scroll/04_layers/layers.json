@@ -1,0 +1,13 @@
+{
+  "scene": "pausa",
+  "route": "free (no paid API)",
+  "source": "design/runs/2026-12-09-tecito-home/scroll/03_plates/plates.md (P1)",
+  "size": [1469, 820],
+  "desktop": [
+    { "z": 0, "file": "public/scenes/p1/pausa-0-cielo.webp", "plane": "sky above the railing (rebuilt behind the hat and the man's head; mirrored haze below the rail line)", "rate": -0.7 },
+    { "z": 1, "file": "public/scenes/p1/pausa-1-ciudad.webp", "plane": "city, railing, roof floor, the woman and her wicker chair (rebuilt behind the man and the table)", "rate": -0.35, "anchor": "the woman stays in her chair: both are in this plane" },
+    { "z": 2, "file": "public/scenes/p1/pausa-2-mesa.webp", "plane": "the man, the round table and the tea set", "rate": 0, "anchor": "his hand stays on the teapot: both are in this plane" }
+  ],
+  "headline": "not over the image: the editorial grammar keeps type in its own column",
+  "phone": "same stack, cropped to 3:4 at object-position 12% 50%"
+}

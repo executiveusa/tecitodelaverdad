@@ -1,0 +1,68 @@
+{
+  "size": [
+    1469,
+    820
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "file": "p1-0-sky.png",
+      "size": [
+        1469,
+        820
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "empty_share": 0.0,
+      "solid_share": 1.0,
+      "content_box": [
+        0,
+        0,
+        1469,
+        820
+      ],
+      "problems": []
+    },
+    {
+      "index": 1,
+      "file": "p1-1-city-woman.png",
+      "size": [
+        1469,
+        820
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "empty_share": 0.4167,
+      "solid_share": 0.5794,
+      "content_box": [
+        0,
+        188,
+        1469,
+        820
+      ],
+      "problems": []
+    },
+    {
+      "index": 2,
+      "file": "p1-2-man-table.png",
+      "size": [
+        1469,
+        820
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "empty_share": 0.7414,
+      "solid_share": 0.2467,
+      "content_box": [
+        450,
+        49,
+        1469,
+        820
+      ],
+      "problems": []
+    }
+  ],
+  "failures": [],
+  "composite": "check/composite.png",
+  "source_mean_abs_diff": 0.17
+}

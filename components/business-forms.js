@@ -28,7 +28,7 @@ export function WaitlistForm({ lang = 'es' }) {
     <div>
       <form className="waitlist-form" onSubmit={submit}>
         <input type="email" name="email" required placeholder={lang === 'en' ? 'Your email' : 'Tu correo'} aria-label={lang === 'en' ? 'Your email' : 'Tu correo'} />
-        <button className="pressable" type="submit" disabled={busy}>{busy ? '…' : (lang === 'en' ? 'Join →' : 'Entrar →')}</button>
+        <button className="pressable" type="submit" disabled={busy}>{busy ? '…' : (lang === 'en' ? 'Join the list' : 'Entrar a la lista')}</button>
       </form>
       <div className="form-note" role="status">{status}</div>
     </div>

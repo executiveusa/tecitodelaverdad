@@ -1,0 +1,3 @@
+pass: check_layers.py PASS on the 3-plane stack (layer 0 opaque; layers 1 and 2 real alpha, 42% and 74% empty; composite differs from the plate by 0.17 of 255 on average). Looked at both scroll extremes (planes offset 45 and 22 px each way): no duplicate subject, the woman stays in her chair, the man's hand stays on the teapot; the rebuilt strip above the railing reads as horizon haze. Report in p1/.
+date: 2026-12-09 10:30 America/Mexico_City
+by: builder (Claude, claude-opus-5-5, thread cmsg_013xhtpU4inDneZFuNUnX8WtKLQUVf5jnJtuNfaQSWNAL9). The skill asks for a reviewer who did not make the layers; that review is still open.
