@@ -1,0 +1,42 @@
+/* QR ritual additions: story cards, tear-the-tag, review fields, reward seal. */
+.ritual-actions{display:flex;flex-wrap:wrap;margin-top:18px}
+.ritual .cta[disabled]{opacity:.4;cursor:not-allowed}
+.ritual-input{width:100%;padding:12px;margin:12px 0;border:1px solid var(--barro);background:white;font:inherit}
+.ritual-check{display:flex!important;gap:10px;align-items:flex-start;line-height:1.5}
+.ritual-check input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--nopal)}
+
+.story{animation:storyIn .45s var(--ease-out) both}
+.story__dots{display:flex;gap:6px;margin-bottom:18px}
+.story__dots i{width:22px;height:2px;background:#b8964f55}
+.story__dots i.on{background:var(--oro)}
+@keyframes storyIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.tear{--tear:0;margin:8px 0 4px}
+.tear__card{position:relative;margin:18px auto;max-width:300px;min-height:260px;background:var(--cantera);border:1px solid var(--oro);overflow:hidden}
+.tear__inside{position:absolute;inset:34% 0 0;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
+.tear__inside .ritual-truth{font-size:26px;padding:0;margin:0}
+.tear__meta{font-size:10px;letter-spacing:.2em;margin:14px 0 0;color:var(--barro)}
+.tear__stub{position:absolute;inset:0 0 66%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:500 18px var(--font-display);letter-spacing:.16em;color:var(--obsidiana);border-bottom:1px dashed var(--oro)}
+.tear__hole{width:12px;height:12px;border-radius:50%;border:1px solid var(--oro)}
+.tear__cover{position:absolute;inset:34% 0 0;background:var(--nopal);color:var(--cantera);display:grid;place-items:center;text-align:center;padding:20px;font:italic 22px var(--font-display);
+  transform-origin:0 0;transform:translateY(calc(var(--tear) * 14px)) rotate(calc(var(--tear) * 9deg));transition:transform .08s linear}
+.tear.is-open .tear__cover{transform:translate(30%,120%) rotate(28deg);opacity:0;transition:transform .7s var(--ease-out),opacity .7s var(--ease-out)}
+.tear__button{display:inline-flex;align-items:center;gap:12px;user-select:none;-webkit-user-select:none;touch-action:none}
+.tear__meter{display:inline-block;width:64px;height:2px;background:#b8964f44}
+.tear__meter i{display:block;height:100%;width:calc(var(--tear) * 100%);background:var(--copal)}
+
+.seal{display:flex;gap:18px;align-items:center;border:1px solid var(--oro);padding:18px;margin:18px 0}
+.seal__mark{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--nopal);color:var(--oro);font:500 38px var(--font-display);box-shadow:inset 0 0 0 4px var(--nopal),inset 0 0 0 5px var(--oro)}
+.seal h2{font-size:26px!important;margin:0 0 6px}
+.seal p{margin:0;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){.story{animation:none}.tear__cover,.tear.is-open .tear__cover{transition:none}}
+
+.reviews-shell{max-width:720px}
+.reviews-shell h1{font-size:clamp(44px,8vw,72px)}
+.review-empty{border-top:1px solid var(--oro);padding-top:18px}
+.review-list{list-style:none;padding:0;margin:28px 0 0}
+.review{border-top:1px solid var(--oro);padding:22px 0}
+.review__stars{color:var(--copal);letter-spacing:.12em;margin:0}
+.review blockquote{margin:12px 0;font:italic 24px/1.35 var(--font-display)}
+.review__by{font-size:12px;letter-spacing:.08em;color:var(--barro);margin:0}

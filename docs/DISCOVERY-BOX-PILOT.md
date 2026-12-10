@@ -35,3 +35,6 @@ Proposed service test: USD 750 design + USD 350 QR setup + USD 149/month; separa
 
 ## Release gates
 CodeRabbit independent review, full browser walkthrough, live inquiry and waitlist test with approved test records, approved real product labels, production host ownership, rollback plan and owner cutover approval. Original production site remains untouched.
+
+## Box-back QR (2026-12-10)
+`/r/caja` opens the general ritual with the tea chooser and attribution `qr:caja`. Reviews, moderation and the reward are described in docs/QR-REVIEWS.md.
