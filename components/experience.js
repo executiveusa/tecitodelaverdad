@@ -114,7 +114,7 @@ export default function Experience() {
               <p className="crest__tee">{t.title.tee}</p>
               <h1 className="crest__h">{t.title.a} <em>{t.title.b}</em></h1>
               <p className="crest__note">{t.title.note}</p>
-              <p className="crest__date">{t.title.date}</p>
+              <p className="crest__date">{t.title.date}</p><div style={{display:"flex",flexWrap:"wrap",gap:"14px",marginTop:"22px"}}><a className="ch__link" href="/hospitalidad">{lang==="es"?"Hospitalidad":"Hospitality"} →</a><a className="ch__link" href="/tes">{lang==="es"?"Descubrir los tés":"Explore teas"} →</a></div>
             </div>
             <div className="crest__mark">
               <div className="crest__T" aria-hidden="true">
@@ -205,7 +205,7 @@ export default function Experience() {
             ))}
           </ol>
           <p className="commission__note">{t.encargo.note}</p>
-          <div className="commission__form"><InquiryForm lang={lang} /></div>
+          <div className="commission__form"><a className="ch__link" href="/hospitalidad">{lang==="es"?"Solicitar una muestra · Tecito Privé":"Request a sample · Tecito Privé"} →</a><InquiryForm lang={lang} /></div>
         </section>
 
         {/* VII. Colofón: the close resolves and holds. */}
@@ -218,7 +218,7 @@ export default function Experience() {
           </div>
           <footer className="colophon__foot">
             <span className="folio__mark">TECITO <span>DE LA VERDAD</span></span>
-            <small>{t.colofon.small}</small>
+            <div style={{display:"flex",gap:"16px",flexWrap:"wrap"}}><a href="/tes">{lang==="es"?"Los tés":"Tea library"}</a><a href="/ritual">{lang==="es"?"Comparte tu verdad":"Share your truth"}</a><a href="/diario">{lang==="es"?"El Diario":"Journal"}</a><a href="/hospitalidad">{lang==="es"?"Hospitalidad":"Hospitality"}</a><a href="/login">{lang==="es"?"Acceso privado":"Private access"}</a></div><small>{t.colofon.small}</small>
           </footer>
         </section>
       </main>
