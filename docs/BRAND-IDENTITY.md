@@ -1,0 +1,3 @@
+# Tecito identity v0.1
+Provisional, owner approval required. Nano Banana 3 generated a raster concept via fal.ai on 2026-12-10, request 01a25f80-fcdf-7a62-afa1-dc812f4952c0, cost USD 0.086648601. Concept: https://v3b.fal.media/files/b/0ab5d985/JRe2oatYdfJ6TRv3M4Ddf_jnH23obT.png
+Independent vector interpretation: T with suspended tag, see public/brand/monogram.svg. Palette uses existing globals; Bodoni Moda and Geist for web. Downloadable brand kit is separate from this repo for now. Packaging is conceptual, not production-ready; require manufacturing dielines, label compliance, trademark screening, physical QR scan and owner approval. No artificial stock scarcity or claim of supplier fulfillment. AI concept images are not photographs of actual products.
