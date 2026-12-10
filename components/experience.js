@@ -131,7 +131,7 @@ export default function Experience() {
         <section id="pausa" data-chapter="pausa" className="ch ch--dark spread" data-sc-act="flow">
           <div className="spread__text" data-sc-in data-sc-stagger="80">
             <h2 className="ch__h">{t.pausa.h}</h2>
-            {t.pausa.p.map((line) => <p key={line} className="ch__p">{line}</p>)}
+            {t.pausa.p.map((line, i) => <p key={i} className="ch__p">{line}</p>)}
           </div>
           <div className="spread__media">
             <LayeredScene scene={scenes.pausa} lang={lang} />
@@ -146,7 +146,7 @@ export default function Experience() {
           </div>
           <ol className="rule__cycle">
             {t.regla.cycle.map((line, i) => (
-              <li key={line} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
+              <li key={i} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
             ))}
           </ol>
           <p className="rule__houses-note" data-sc-in>{t.regla.housesNote}</p>
@@ -199,7 +199,7 @@ export default function Experience() {
           </div>
           <ol className="commission__rows">
             {t.encargo.rows.map(([title, body], i) => (
-              <li key={title} data-sc-reveal="up" data-sc-reveal-at={`${0.1 + i * 0.07} ${0.3 + i * 0.07}`}>
+              <li key={i} data-sc-reveal="up" data-sc-reveal-at={`${0.1 + i * 0.07} ${0.3 + i * 0.07}`}>
                 <h3>{title}</h3><p>{body}</p>
               </li>
             ))}
