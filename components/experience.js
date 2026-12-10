@@ -114,7 +114,7 @@ export default function Experience() {
               <p className="crest__tee">{t.title.tee}</p>
               <h1 className="crest__h">{t.title.a} <em>{t.title.b}</em></h1>
               <p className="crest__note">{t.title.note}</p>
-              <p className="crest__date">{t.title.date}</p>
+              <p className="crest__date">{t.title.date}</p><div style={{display:"flex",flexWrap:"wrap",gap:"14px",marginTop:"22px"}}><a className="ch__link" href="/hospitalidad">{lang==="es"?"Hospitalidad":"Hospitality"} →</a><a className="ch__link" href="/tes">{lang==="es"?"Descubrir los tés":"Explore teas"} →</a></div>
             </div>
             <div className="crest__mark">
               <div className="crest__T" aria-hidden="true">
@@ -131,7 +131,7 @@ export default function Experience() {
         <section id="pausa" data-chapter="pausa" className="ch ch--dark spread" data-sc-act="flow">
           <div className="spread__text" data-sc-in data-sc-stagger="80">
             <h2 className="ch__h">{t.pausa.h}</h2>
-            {t.pausa.p.map((line) => <p key={line} className="ch__p">{line}</p>)}
+            {t.pausa.p.map((line, i) => <p key={i} className="ch__p">{line}</p>)}
           </div>
           <div className="spread__media">
             <LayeredScene scene={scenes.pausa} lang={lang} />
@@ -146,7 +146,7 @@ export default function Experience() {
           </div>
           <ol className="rule__cycle">
             {t.regla.cycle.map((line, i) => (
-              <li key={line} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
+              <li key={i} data-sc-reveal="up" data-sc-reveal-at={`${0.12 + i * 0.08} ${0.32 + i * 0.08}`}>{line}</li>
             ))}
           </ol>
           <p className="rule__houses-note" data-sc-in>{t.regla.housesNote}</p>
@@ -199,13 +199,13 @@ export default function Experience() {
           </div>
           <ol className="commission__rows">
             {t.encargo.rows.map(([title, body], i) => (
-              <li key={title} data-sc-reveal="up" data-sc-reveal-at={`${0.1 + i * 0.07} ${0.3 + i * 0.07}`}>
+              <li key={i} data-sc-reveal="up" data-sc-reveal-at={`${0.1 + i * 0.07} ${0.3 + i * 0.07}`}>
                 <h3>{title}</h3><p>{body}</p>
               </li>
             ))}
           </ol>
           <p className="commission__note">{t.encargo.note}</p>
-          <div className="commission__form"><InquiryForm lang={lang} /></div>
+          <div className="commission__form"><a className="ch__link" href="/hospitalidad">{lang==="es"?"Solicitar una muestra · Tecito Privé":"Request a sample · Tecito Privé"} →</a><InquiryForm lang={lang} /></div>
         </section>
 
         {/* VII. Colofón: the close resolves and holds. */}
@@ -218,7 +218,7 @@ export default function Experience() {
           </div>
           <footer className="colophon__foot">
             <span className="folio__mark">TECITO <span>DE LA VERDAD</span></span>
-            <small>{t.colofon.small}</small>
+            <div style={{display:"flex",gap:"16px",flexWrap:"wrap"}}><a href="/tes">{lang==="es"?"Los tés":"Tea library"}</a><a href="/ritual">{lang==="es"?"Comparte tu verdad":"Share your truth"}</a><a href="/diario">{lang==="es"?"El Diario":"Journal"}</a><a href="/hospitalidad">{lang==="es"?"Hospitalidad":"Hospitality"}</a><a href="/login">{lang==="es"?"Acceso privado":"Private access"}</a></div><small>{t.colofon.small}</small>
           </footer>
         </section>
       </main>
