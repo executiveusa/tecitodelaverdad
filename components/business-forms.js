@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { getSupabase } from '../lib/supabase';
 
-export function WaitlistForm({ lang = 'es' }) {
+export function WaitlistForm({ lang = 'es', source = 'website' }) {
   const supabase = useMemo(() => getSupabase(), []);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
@@ -14,14 +14,15 @@ export function WaitlistForm({ lang = 'es' }) {
     const email = new FormData(form).get('email');
     setBusy(true);
     setStatus('');
-    const { error } = await supabase.rpc('tecito_join_waitlist', { p_email: email, p_locale: lang, p_source: 'website' });
-    setBusy(false);
+    try {
+    const { error } = await supabase.rpc('tecito_join_waitlist', { p_email: email, p_locale: lang, p_source: source });
     if (error) {
       setStatus(lang === 'en' ? 'We could not save your email. Please try again.' : 'No pudimos guardar tu correo. Inténtalo de nuevo.');
       return;
     }
     form.reset();
     setStatus(lang === 'en' ? 'You are on the list for the first edition.' : 'Ya estás en la lista de la primera edición.');
+    } catch { setStatus(lang === 'en' ? 'Connection unavailable. Try again.' : 'Conexión no disponible. Inténtalo de nuevo.'); } finally { setBusy(false); }
   }
 
   return (
@@ -46,6 +47,7 @@ export function InquiryForm({ lang = 'es' }) {
     const data = new FormData(form);
     setBusy(true);
     setStatus('');
+    try {
     const { error } = await supabase.rpc('tecito_submit_inquiry', {
       p_type: data.get('type'),
       p_organization: data.get('organization'),
@@ -53,13 +55,13 @@ export function InquiryForm({ lang = 'es' }) {
       p_email: data.get('email'),
       p_message: data.get('message')
     });
-    setBusy(false);
     if (error) {
       setStatus(lang === 'en' ? 'Something went wrong. Please try again.' : 'Algo salió mal. Inténtalo de nuevo.');
       return;
     }
     form.reset();
     setStatus(lang === 'en' ? 'Received. The House will follow up.' : 'Recibido. La Casa dará seguimiento.');
+    } catch { setStatus(lang === 'en' ? 'Connection unavailable. Try again.' : 'Conexión no disponible. Inténtalo de nuevo.'); } finally { setBusy(false); }
   }
 
   return (
@@ -70,7 +72,7 @@ export function InquiryForm({ lang = 'es' }) {
         <label><span>{lang === 'en' ? 'Your name' : 'Tu nombre'}</span><input name="contact" /></label>
         <label><span>Email</span><input type="email" name="email" required /></label>
       </div>
-      <label className="message-field"><span>{lang === 'en' ? 'What should this edition become?' : '¿Qué debería convertirse esta edición?'}</span><textarea name="message" rows="4" /></label>
+      <label className="message-field"><span>{lang === 'en' ? 'What should this edition become?' : '¿Cómo te gustaría que fuera esta edición?'}</span><textarea name="message" rows="4" /></label>
       <div className="inquiry-actions"><button className="cta pressable" type="submit" disabled={busy}>{busy ? '…' : (lang === 'en' ? 'Start a conversation →' : 'Iniciar una conversación →')}</button><small role="status">{status}</small></div>
     </form>
   );
