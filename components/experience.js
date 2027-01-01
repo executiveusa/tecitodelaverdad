@@ -68,7 +68,21 @@ export default function Experience() {
   useScrollCraft(root, lang);
 
   useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'es') {
+        setLang(q);
+        localStorage.setItem('tecito-lang', q);
+        return;
+      }
+      const saved = localStorage.getItem('tecito-lang');
+      if (saved === 'en' || saved === 'es') setLang(saved);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
+    try { localStorage.setItem('tecito-lang', lang); } catch {}
   }, [lang]);
 
   // Reduced motion: no extra pinned scroll for the tag (hero-depth.md).
