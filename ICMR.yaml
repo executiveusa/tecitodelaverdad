@@ -1,7 +1,7 @@
 icmr_version: "1.0"
 identity:
   name: Tecito de la Verdad
-  purpose: Deliver verified bilingual handoff and minimum security remediation
+  purpose: Govern the editorial bilingual site and business workflows with observable proof
   mode: brownfield
   schema: ".vibe/icmr.schema.json"
 detection:
@@ -12,26 +12,32 @@ detection:
   state_topology: artifact-state
   confidence: 0.95
   assumptions:
-    - Existing Next editorial site and source change pipeline
-    - Only approved bounded handoff and dependency remediation
+    - Existing Next editorial site, authenticated control and agent routes
+    - Bounded work follows repository contracts and owner authorization
 routing:
   entry: AGENTS.md
   workspace_contract: CONTEXT.md
   routes:
-    - id: handoff
+    - id: public-experience
       path: components/experience.js
-      when: Implement and verify the approved bilingual patch
-    - id: dependencies
+      when: Public editorial interface, language preference, and visitor flow
+    - id: business-rules
+      path: lib/business-rules.js
+      when: Form data validation and business rules
+    - id: agent-status
+      path: app/api/agent/status/route.js
+      when: Authenticated agent and control workflows
+    - id: build-security
       path: package.json
-      when: Verify minimum same-major security update
+      when: Dependencies, build verification, and security remediation
 roles:
   - id: builder
     outcome: Exact source candidate and verified local proof
-    authority: [Inspect, apply approved patch, minimum dependency remediation, local tests]
-    forbidden: [Self-approve release, deploy, spend, change unrelated PR]
-    inputs: [CONTEXT.md, components/experience.js, package.json]
+    authority: [Inspect repository, implement bounded approved changes, run local tests]
+    forbidden: [Self-approve release, deploy without authority, spend, change unrelated work]
+    inputs: [CONTEXT.md, selected route, approved scope]
     outputs: [candidate, proof]
-    proof: [Exact patch, tests, audit, build, synthetic browser]
+    proof: [Exact source, appropriate tests, audit, build, relevant behavior checks]
   - id: reviewer
     outcome: Independent exact candidate decision
     authority: [Review, recommend ship or hold]
@@ -40,20 +46,20 @@ roles:
     outputs: [independent decision]
     proof: [Exact candidate evidence review]
 contracts:
-  - id: patch
-    job: Apply and verify approved bilingual and security patch
+  - id: bounded-change
+    job: Implement and verify an approved repository change
     context:
-      include: [CONTEXT.md, components/experience.js, package.json, tests]
+      include: [CONTEXT.md, selected route, relevant tests, package.json]
       exclude: [production secrets, customer records, unrelated branches]
-    inputs: [approved staged patch, exact receiver main]
-    process: [Verify base, claim actual Bead, apply exact patch, verify audit and build, independent review]
-    outputs: [components/experience.js, package.json, package-lock.json, local proof]
-    validation: [ICMR Step 0 CLI PASS, JSON schema PASS, actual Bead claim, npm audit, npm test, npm run build]
+    inputs: [approved scope, exact receiver baseline]
+    process: [Verify base, claim actual Bead, implement bounded change, verify evidence, independent review]
+    outputs: [bounded source changes, evidence, rollback point]
+    validation: [ICMR Step 0 CLI PASS, JSON schema PASS, actual Bead claim, relevant audit, npm test, npm run build]
     gate:
       required: true
       approver: Independent judge and owner release authority
 proof:
-  required: [Exact source hashes, audit, tests, build, synthetic browser, independent review]
+  required: [Exact source hashes, appropriate audit, tests, build, behavior evidence, independent review]
   completion_rule: Candidate proof does not imply live production readiness
 sovereignty:
   owner_controls: [code, domain, accounts, data, credentials, rollback]
@@ -62,4 +68,4 @@ sovereignty:
 rollback:
   strategy: Revert only exact approved change or discard unmerged candidate
   instructions: [Preserve pre-merge base, verify recovery separately]
-outputs: [candidate, local evidence, independent decision]
+outputs: [candidate, evidence, independent decision]
