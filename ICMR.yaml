@@ -1,0 +1,65 @@
+icmr_version: "1.0"
+identity:
+  name: Tecito de la Verdad
+  purpose: Deliver verified bilingual handoff and minimum security remediation
+  mode: brownfield
+  schema: ".vibe/icmr.schema.json"
+detection:
+  subject_kind: repo
+  primary_form: pipeline
+  role_topology: role-chain
+  execution_topology: agent-led-human-gated
+  state_topology: artifact-state
+  confidence: 0.95
+  assumptions:
+    - Existing Next editorial site and source change pipeline
+    - Only approved bounded handoff and dependency remediation
+routing:
+  entry: AGENTS.md
+  workspace_contract: CONTEXT.md
+  routes:
+    - id: handoff
+      path: components/experience.js
+      when: Implement and verify the approved bilingual patch
+    - id: dependencies
+      path: package.json
+      when: Verify minimum same-major security update
+roles:
+  - id: builder
+    outcome: Exact source candidate and verified local proof
+    authority: [Inspect, apply approved patch, minimum dependency remediation, local tests]
+    forbidden: [Self-approve release, deploy, spend, change unrelated PR]
+    inputs: [CONTEXT.md, components/experience.js, package.json]
+    outputs: [candidate, proof]
+    proof: [Exact patch, tests, audit, build, synthetic browser]
+  - id: reviewer
+    outcome: Independent exact candidate decision
+    authority: [Review, recommend ship or hold]
+    forbidden: [Modify candidate during review, bypass owner gate]
+    inputs: [candidate, proof]
+    outputs: [independent decision]
+    proof: [Exact candidate evidence review]
+contracts:
+  - id: patch
+    job: Apply and verify approved bilingual and security patch
+    context:
+      include: [CONTEXT.md, components/experience.js, package.json, tests]
+      exclude: [production secrets, customer records, unrelated branches]
+    inputs: [approved staged patch, exact receiver main]
+    process: [Verify base, claim actual Bead, apply exact patch, verify audit and build, independent review]
+    outputs: [components/experience.js, package.json, package-lock.json, local proof]
+    validation: [ICMR Step 0 CLI PASS, JSON schema PASS, actual Bead claim, npm audit, npm test, npm run build]
+    gate:
+      required: true
+      approver: Independent judge and owner release authority
+proof:
+  required: [Exact source hashes, audit, tests, build, synthetic browser, independent review]
+  completion_rule: Candidate proof does not imply live production readiness
+sovereignty:
+  owner_controls: [code, domain, accounts, data, credentials, rollback]
+  secrets_policy: never-store-secret-values
+  irreversible_actions: owner-authorized only
+rollback:
+  strategy: Revert only exact approved change or discard unmerged candidate
+  instructions: [Preserve pre-merge base, verify recovery separately]
+outputs: [candidate, local evidence, independent decision]
