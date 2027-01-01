@@ -8,6 +8,7 @@ import TeaBox from './tea-box';
 import { InquiryForm, WaitlistForm } from './business-forms';
 import { useScrollCraft } from './scroll-runtime';
 import { scenes } from '../lib/scenes';
+import { resolveLocalePreference } from '../lib/locale-preference';
 import './experience.css';
 
 // Chaptered editorial (design/runs/2026-12-09-tecito-home/scroll/02_score/score.md).
@@ -58,6 +59,7 @@ const GROUND = { portada: 'dark', pausa: 'dark', regla: 'paper', verdad: 'dark',
 export default function Experience() {
   const root = useRef(null);
   const [lang, setLang] = useState('es');
+  const [localeRestored, setLocaleRestored] = useState(false);
   const [chapter, setChapter] = useState('portada');
   const [truthIndex, setTruthIndex] = useState(0);
   const [peakSpan, setPeakSpan] = useState('2.6');
@@ -68,8 +70,18 @@ export default function Experience() {
   useScrollCraft(root, lang);
 
   useEffect(() => {
+    setLang(resolveLocalePreference(window.location.search, () => localStorage.getItem('tecito-lang')));
+    setLocaleRestored(true);
+  }, []);
+
+  // Wait for the committed restoration state, not a mutable ref. Strict Mode
+  // replays mount effects before that state is committed; never write default ES
+  // to storage during either replay.
+  useEffect(() => {
+    if (!localeRestored) return;
     document.documentElement.lang = lang;
-  }, [lang]);
+    try { localStorage.setItem('tecito-lang', lang); } catch {}
+  }, [lang, localeRestored]);
 
   // Reduced motion: no extra pinned scroll for the tag (hero-depth.md).
   useEffect(() => {

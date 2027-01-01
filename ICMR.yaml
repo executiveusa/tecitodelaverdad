@@ -1,0 +1,71 @@
+icmr_version: "1.0"
+identity:
+  name: Tecito de la Verdad
+  purpose: Govern the editorial bilingual site and business workflows with observable proof
+  mode: brownfield
+  schema: ".vibe/icmr.schema.json"
+detection:
+  subject_kind: repo
+  primary_form: pipeline
+  role_topology: role-chain
+  execution_topology: agent-led-human-gated
+  state_topology: artifact-state
+  confidence: 0.95
+  assumptions:
+    - Existing Next editorial site, authenticated control and agent routes
+    - Bounded work follows repository contracts and owner authorization
+routing:
+  entry: AGENTS.md
+  workspace_contract: CONTEXT.md
+  routes:
+    - id: public-experience
+      path: components/experience.js
+      when: Public editorial interface, language preference, and visitor flow
+    - id: business-rules
+      path: lib/business-rules.js
+      when: Form data validation and business rules
+    - id: agent-status
+      path: app/api/agent/status/route.js
+      when: Authenticated agent and control workflows
+    - id: build-security
+      path: package.json
+      when: Dependencies, build verification, and security remediation
+roles:
+  - id: builder
+    outcome: Exact source candidate and verified local proof
+    authority: [Inspect repository, implement bounded approved changes, run local tests]
+    forbidden: [Self-approve release, deploy without authority, spend, change unrelated work]
+    inputs: [CONTEXT.md, selected route, approved scope]
+    outputs: [candidate, proof]
+    proof: [Exact source, appropriate tests, audit, build, relevant behavior checks]
+  - id: reviewer
+    outcome: Independent exact candidate decision
+    authority: [Review, recommend ship or hold]
+    forbidden: [Modify candidate during review, bypass owner gate]
+    inputs: [candidate, proof]
+    outputs: [independent decision]
+    proof: [Exact candidate evidence review]
+contracts:
+  - id: bounded-change
+    job: Implement and verify an approved repository change
+    context:
+      include: [CONTEXT.md, selected route, relevant tests, package.json]
+      exclude: [production secrets, customer records, unrelated branches]
+    inputs: [approved scope, exact receiver baseline]
+    process: [Verify base, claim actual Bead, implement bounded change, verify evidence, independent review]
+    outputs: [bounded source changes, evidence, rollback point]
+    validation: [ICMR Step 0 CLI PASS, JSON schema PASS, actual Bead claim, relevant audit, npm test, npm run build]
+    gate:
+      required: true
+      approver: Independent judge and owner release authority
+proof:
+  required: [Exact source hashes, appropriate audit, tests, build, behavior evidence, independent review]
+  completion_rule: Candidate proof does not imply live production readiness
+sovereignty:
+  owner_controls: [code, domain, accounts, data, credentials, rollback]
+  secrets_policy: never-store-secret-values
+  irreversible_actions: owner-authorized only
+rollback:
+  strategy: Revert only exact approved change or discard unmerged candidate
+  instructions: [Preserve pre-merge base, verify recovery separately]
+outputs: [candidate, evidence, independent decision]
